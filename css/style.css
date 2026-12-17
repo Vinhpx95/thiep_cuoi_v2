@@ -367,13 +367,17 @@ body.use-gif .walker .gif-walk{position:absolute;bottom:0;height:100%;width:auto
 body.use-gif .from-left .gif-walk{right:-5.4%}
 body.use-gif .from-right .gif-walk{left:13.3%}
 body.use-gif .walker .still{opacity:0}
+/* Bắt đầu bước khi cửa đã mở gần hết, để khách thấy trọn đoạn đi */
 body.use-gif .page.in .from-left,body.use-gif .page.in .from-right{animation-duration:3s;animation-timing-function:cubic-bezier(.33,.33,.45,1)}
-body.use-gif .page.in .from-left .gif-walk{animation:fadeOut .6s ease-in-out 2.6s both}
-body.use-gif .page.in .from-left .still{animation:fadeIn .6s ease-in-out 2.6s both}
-body.use-gif .page.in .from-right .gif-walk{animation:fadeOut .6s ease-in-out 2.85s both}
-body.use-gif .page.in .from-right .still{animation:fadeIn .6s ease-in-out 2.85s both}
-body.use-gif .page.in .from-left .waddle{animation:breathe 3.4s ease-in-out 3.4s infinite}
-body.use-gif .page.in .from-right .waddle{animation:breathe 3.4s ease-in-out 3.7s infinite}
+body.use-gif .page.in .from-left{animation-delay:.8s}
+body.use-gif .page.in .from-right{animation-delay:1.05s}
+body.use-gif .page.in .meet-heart svg{animation-delay:4.1s,4.9s}
+body.use-gif .page.in .from-left .gif-walk{animation:fadeOut .7s ease-in-out 3.15s both}
+body.use-gif .page.in .from-left .still{animation:fadeIn .7s ease-in-out 3.15s both}
+body.use-gif .page.in .from-right .gif-walk{animation:fadeOut .7s ease-in-out 3.4s both}
+body.use-gif .page.in .from-right .still{animation:fadeIn .7s ease-in-out 3.4s both}
+body.use-gif .page.in .from-left .waddle{animation:breathe 3.4s ease-in-out 4s infinite}
+body.use-gif .page.in .from-right .waddle{animation:breathe 3.4s ease-in-out 4.3s infinite}
 body.use-gif .page.in .bower{animation:riseUp .8s var(--ease) .2s both}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}

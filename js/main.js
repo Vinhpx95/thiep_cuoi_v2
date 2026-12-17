@@ -40,10 +40,10 @@ function gcal(e, S) { const st = new Date(`${e.date}T${e.time}:00+07:00`), en = 
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${e.name} · ${C.namesShort}`) + "&dates=" + f(st) + "/" + f(en) +
     "&location=" + encodeURIComponent(C[S.addrKey]) + "&details=" + encodeURIComponent("Thiệp cưới · " + C.namesShort + " · " + S.place) }
 
-/* Thử ảnh GIF: thêm ?gif=1 vào link.
+/* Ảnh GIF bật mặc định (thêm ?gif=0 để tắt).
    Bìa: cô dâu chú rể bước đi thật (GIF từ video), đến nơi thì đứng yên. Tham dự, Cảm ơn: GIF thay cho hiệu ứng CSS */
 try {
-  if (new URLSearchParams(location.search).get("gif") === "1") {
+  if (new URLSearchParams(location.search).get("gif") !== "0") {
     document.body.classList.add("use-gif");
     /* Ảnh bước đi (GIF) chồng lên ảnh đứng; gần tới nơi thì GIF mờ dần, ảnh đứng hiện dần (CSS) */
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
