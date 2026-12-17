@@ -146,7 +146,8 @@ body.entering .book{animation:enter 2.4s cubic-bezier(.2,.7,.2,1) both}
 .cv-date{display:flex;align-items:center;gap:12px;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .cv-date b{font:500 17px var(--display);letter-spacing:.1em;color:var(--rose)}
 .cv-date span::after{content:"";display:inline-block;width:26px;height:1px;background:var(--gold);vertical-align:middle;margin-left:12px}
-.cover-stage{max-width:350px;aspect-ratio:1/.92}
+/* Sân khấu bìa co theo chiều cao màn hình để nút "Xem thiệp" luôn lộ trọn (trình duyệt có thanh địa chỉ) */
+.cover-stage{height:min(322px,max(220px,100vh - var(--cv-rest,440px)));height:min(322px,max(220px,100svh - var(--cv-rest,440px)));width:auto;max-width:100%;aspect-ratio:1/.92}
 .arch{position:absolute;inset:0;width:100%;height:100%}
 .walker{position:absolute;bottom:3%;height:79%;opacity:0}
 .walker .waddle{height:100%;transform-origin:50% 100%}
@@ -412,4 +413,12 @@ body.use-gif .page.in .bower{animation:riseUp .8s var(--ease) .2s both}
   html{scroll-behavior:auto}
   .pop-in,.walker,.rise,.wave-stage .chibi,.bower,.meet-heart svg{opacity:1!important;transform:none!important}
   #petals{display:none}
+}
+
+/* Màn hình thấp (điện thoại có thanh địa chỉ): gọn chữ và khung đỏ để cô dâu chú rể to hơn */
+@media (max-height:780px){
+  .cover{--cv-rest:392px;padding-top:50px;padding-bottom:14px;gap:8px}
+  .cover .script-names{font-size:clamp(42px,12vw,52px)}
+  .cover .cv-top{gap:4px}
+  .cv-band{padding:12px 22px 14px;gap:4px}
 }
