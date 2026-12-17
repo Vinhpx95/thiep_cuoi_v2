@@ -250,10 +250,6 @@ img{display:block;max-width:100%}
 .thumbs .ph .mk{font-size:18px}
 .thumbs .ph .hint{display:none}
 
-/* Trang phục */
-.swatches{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.swatches i{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--line),0 6px 12px rgba(0,0,0,.08)}
-.dress{width:200px;height:auto}
 
 /* Lời chúc */
 .wish-card{width:100%;max-width:340px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 24px 22px;box-shadow:var(--shadow)}

@@ -45,9 +45,5 @@ window.CONFIG = {
   /* Ảnh: đặt file vào assets/images rồi ghi tên file ở đây. Để trống "" thì thiệp hiện khung ảnh mẫu. */
   savePhoto: "",                     // ảnh lớn trang "Save the date", ví dụ "assets/images/hero.jpg"
   album: [],                         // ví dụ ["assets/images/album-01.jpg", "assets/images/album-02.jpg"]
-  groomQR: "", brideQR: "",          // ảnh mã QR ngân hàng, ví dụ "assets/images/qr-chu-re.jpg"
-
-  /* Trang "Trang phục dự tiệc" — đặt showDressCode: false để ẩn trang này */
-  showDressCode: true,
-  dressColors: ["#f3ebdd", "#d9b48f", "#b9716e", "#9aa889", "#7a5c50"]
+  groomQR: "", brideQR: ""           // ảnh mã QR ngân hàng, ví dụ "assets/images/qr-chu-re.jpg"
 };

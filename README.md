@@ -16,7 +16,7 @@ Thiệp cưới online một trang, xây quanh bộ ảnh chibi của cô dâu c
 
 ## Các trang
 
-Mở đầu (chạm con dấu để mở phong bì, nhạc bắt đầu phát) → Bìa → Ngày chung đôi (ảnh + đếm ngược) → Lời mời → Hai bên gia đình → Thời gian & địa điểm → Lịch trình ngày vui → Album ảnh → Trang phục dự tiệc → Lời chúc → Xác nhận tham dự → Quà mừng cưới → Lời cảm ơn.
+Mở đầu (chạm con dấu để mở phong bì, nhạc bắt đầu phát) → Bìa → Ngày chung đôi (ảnh + đếm ngược) → Lời mời → Hai bên gia đình → Thời gian & địa điểm → Lịch trình ngày vui → Album ảnh → Lời chúc → Xác nhận tham dự → Quà mừng cưới → Lời cảm ơn.
 
 Hai trang "Thời gian & địa điểm" và "Lịch trình" có tab **Nhà trai / Nhà gái**. Lịch trình được tạo tự động từ `sides.*.events` trong `config.js`.
 

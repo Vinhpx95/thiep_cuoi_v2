@@ -33,7 +33,6 @@ $$("[data-k]").forEach(el => { const v = C[el.dataset.k]; if (v != null) el.text
 /* Tên khách: thêm vào cuối link, ví dụ .../#Anh-Tuấn */
 try { const h = decodeURIComponent(location.hash.slice(1)).trim(); if (h) $$("[data-guest]").forEach(el => el.textContent = h.replace(/-/g, " ")) } catch (e) { }
 
-if (C.showDressCode === false) $("#trangphuc").remove();
 
 const mapUrl = k => C[k.replace("Addr", "Map")] || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C[k]);
 const zaloUrl = p => filled(p) ? "https://zalo.me/" + String(p).replace(/\D/g, "") : null;
@@ -127,8 +126,6 @@ lb.onclick = e => { if (e.target === lb || e.target.closest("[data-close]")) lbC
 (() => { let x0 = null; lb.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
   lb.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) lbShow(cur + (dx < 0 ? 1 : -1)); x0 = null }) })();
 
-/* ===== Trang phục ===== */
-if ($("#swatches")) $("#swatches").innerHTML = (C.dressColors || []).map(c => `<i style="background:${esc(c)}"></i>`).join("");
 
 /* ===== Nhà trai / Nhà gái ===== */
 let SIDE = "trai";
