@@ -355,12 +355,24 @@ img{display:block;max-width:100%}
 
 /* Chế độ thử GIF (?gif=1): ảnh GIF tự chuyển động, CSS chỉ làm hiện lên */
 body.use-gif .page.in .wave-stage .chibi{animation:riseUp .8s var(--ease) .1s both}
-body.use-gif .page.in .walker .waddle{animation:none}
-body.use-gif .page.in .walker.arrived .waddle{animation:breathe 3.4s ease-in-out infinite}
+/* Bìa: bước đi bằng GIF, đi chậm dần, rồi hoà dần sang dáng đứng quay vào nhau */
+body.use-gif .walker .waddle{position:relative}
+body.use-gif .walker .gif-walk{position:absolute;bottom:0;height:100%;width:auto}
+body.use-gif .from-left .gif-walk{right:-5.4%}
+body.use-gif .from-right .gif-walk{left:13.3%}
+body.use-gif .walker .still{opacity:0}
+body.use-gif .page.in .from-left,body.use-gif .page.in .from-right{animation-duration:3s;animation-timing-function:cubic-bezier(.33,.33,.45,1)}
+body.use-gif .page.in .from-left .gif-walk{animation:fadeOut .6s ease-in-out 2.6s both}
+body.use-gif .page.in .from-left .still{animation:fadeIn .6s ease-in-out 2.6s both}
+body.use-gif .page.in .from-right .gif-walk{animation:fadeOut .6s ease-in-out 2.85s both}
+body.use-gif .page.in .from-right .still{animation:fadeIn .6s ease-in-out 2.85s both}
+body.use-gif .page.in .from-left .waddle{animation:breathe 3.4s ease-in-out 3.4s infinite}
+body.use-gif .page.in .from-right .waddle{animation:breathe 3.4s ease-in-out 3.7s infinite}
 body.use-gif .page.in .bower{animation:riseUp .8s var(--ease) .2s both}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 @keyframes riseUp{from{opacity:0;transform:translateY(14%) scale(.96)}to{opacity:1;transform:none}}
 @keyframes walkL{from{opacity:0;transform:translateX(-170%)}12%{opacity:1}to{opacity:1;transform:none}}

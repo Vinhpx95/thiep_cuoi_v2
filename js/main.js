@@ -45,14 +45,12 @@ function gcal(e, S) { const st = new Date(`${e.date}T${e.time}:00+07:00`), en = 
 try {
   if (new URLSearchParams(location.search).get("gif") === "1") {
     document.body.classList.add("use-gif");
+    /* Ảnh bước đi (GIF) chồng lên ảnh đứng; gần tới nơi thì GIF mờ dần, ảnh đứng hiện dần (CSS) */
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      [[".from-left .chibi", "co-dau-di.gif", 333, 480], [".from-right .chibi", "chu-re-di.gif", 211, 480]].forEach(([sel, gif, gw, gh]) => {
-        const im = $(sel), still = [im.getAttribute("src"), im.width, im.height], walker = im.closest(".walker");
-        im.src = "assets/images/chibi/" + gif; im.width = gw; im.height = gh;
-        walker.addEventListener("animationend", e => {
-          if (e.target !== walker) return;
-          im.src = still[0]; im.width = still[1]; im.height = still[2]; walker.classList.add("arrived");
-        });
+      [[".from-left", "co-dau-di.gif", 333, 480], [".from-right", "chu-re-di.gif", 211, 480]].forEach(([sel, gif, gw, gh]) => {
+        const wrap = $(sel + " .waddle"), still = wrap.querySelector(".chibi"), g = still.cloneNode();
+        g.src = "assets/images/chibi/" + gif; g.width = gw; g.height = gh; g.alt = ""; g.className = "chibi gif-walk";
+        still.classList.add("still"); wrap.appendChild(g);
       });
     const w = $(".wave-stage .chibi"); w.src = "assets/images/chibi/vay-tay.gif"; w.width = 358; w.height = 440;
     const b = $(".bower .chibi"); b.src = "assets/images/chibi/cui-chao.gif"; b.width = 335; b.height = 480;
