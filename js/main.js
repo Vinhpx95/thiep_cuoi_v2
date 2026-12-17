@@ -95,9 +95,12 @@ let opened = false;
 function openCard() {
   if (opened) return; opened = true;
   playMusic();
-  $("#opener").classList.add("open");
-  setTimeout(() => { $("#opener").classList.add("gone"); document.body.classList.remove("locked"); pages.forEach(p => io.observe(p)); petals() }, reduceMotion ? 0 : 1650);
-  setTimeout(() => $("#opener").remove(), reduceMotion ? 50 : 2600);
+  $("#opener").classList.add("open"); document.body.classList.add("entering");
+  /* Bìa bắt đầu "dựng" khi khe cửa vừa hé, nên từng phần hiện ra theo cánh cửa */
+  setTimeout(() => pages.forEach(p => io.observe(p)), reduceMotion ? 0 : 450);
+  setTimeout(petals, reduceMotion ? 0 : 1400);
+  setTimeout(() => { $("#opener").classList.add("gone"); document.body.classList.remove("locked") }, reduceMotion ? 0 : 1900);
+  setTimeout(() => { $("#opener").remove(); document.body.classList.remove("entering") }, reduceMotion ? 50 : 2700);
 }
 $("#opener").onclick = openCard;
 $("#opener").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard() } };

@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&text=%E5%9B%8D&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/images/chibi/bride.webp">
 <link rel="preload" as="image" href="assets/images/chibi/groom.webp">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body class="locked">
 
@@ -51,25 +51,23 @@
   </defs>
 </svg>
 
-<!-- ===================== MỞ PHONG BÌ ===================== -->
-<div id="opener" role="button" tabindex="0" aria-label="Chạm vào con dấu để mở thiệp">
-  <div class="op-top">
-    <div class="eyebrow">Thiệp mời cưới</div>
-    <div class="op-names"><span data-k="groom"></span> <i>&amp;</i> <span data-k="bride"></span></div>
+<!-- ===================== MỞ CỬA ===================== -->
+<div id="opener" role="button" tabindex="0" aria-label="Chạm để mở cửa xem thiệp">
+  <div class="door-light" aria-hidden="true"></div>
+  <div class="door left" aria-hidden="true">
+    <div class="door-panel top"><span class="door-name" data-k="groom"></span></div>
+    <div class="door-panel bottom"></div>
+    <div class="door-medal"><span>囍</span></div>
+    <i class="knocker"></i>
   </div>
-  <div class="envelope">
-    <div class="env-back"></div>
-    <div class="env-card">
-      <svg class="ec-sprig" viewBox="0 0 200 64" aria-hidden="true"><use href="#sprig"/></svg>
-      <div class="ec-names"><span data-k="groom"></span> <i>&amp;</i> <span data-k="bride"></span></div>
-      <div class="ec-date" data-k="dateDots"></div>
-    </div>
-    <div class="env-front"></div>
-    <div class="env-flap"></div>
-    <div class="seal"><span>囍</span></div>
+  <div class="door right" aria-hidden="true">
+    <div class="door-panel top"><span class="door-name" data-k="bride"></span></div>
+    <div class="door-panel bottom"></div>
+    <div class="door-medal"><span>囍</span></div>
+    <i class="knocker"></i>
   </div>
-  <div class="op-hint">Chạm vào con dấu để mở thiệp</div>
-  <svg class="op-spark s1" aria-hidden="true"><use href="#spark"/></svg><svg class="op-spark s2" aria-hidden="true"><use href="#spark"/></svg><svg class="op-spark s3" aria-hidden="true"><use href="#spark"/></svg><svg class="op-spark s4" aria-hidden="true"><use href="#spark"/></svg>
+  <div class="door-top"><div class="eyebrow light">Thiệp mời cưới</div><div class="door-date" data-k="dateDots"></div></div>
+  <div class="door-hint"><span>Chạm để mở cửa</span></div>
 </div>
 
 <!-- Nút nổi -->
@@ -289,7 +287,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=13"></script>
-<script src="js/main.js?v=13"></script>
+<script src="js/config.js?v=14"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>
