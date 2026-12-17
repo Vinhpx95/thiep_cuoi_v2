@@ -40,6 +40,16 @@ function gcal(e, S) { const st = new Date(`${e.date}T${e.time}:00+07:00`), en = 
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${e.name} · ${C.namesShort}`) + "&dates=" + f(st) + "/" + f(en) +
     "&location=" + encodeURIComponent(C[S.addrKey]) + "&details=" + encodeURIComponent("Thiệp cưới · " + C.namesShort + " · " + S.place) }
 
+/* Thử ảnh GIF: thêm ?gif=1 vào link để trang Tham dự và Cảm ơn dùng GIF thay cho hiệu ứng CSS */
+try {
+  if (new URLSearchParams(location.search).get("gif") === "1") {
+    document.body.classList.add("use-gif");
+    const w = $(".wave-stage .chibi"); w.src = "assets/images/chibi/vay-tay.gif"; w.width = 397; w.height = 510;
+    const b = $(".bower .chibi"); b.src = "assets/images/chibi/cui-chao.gif"; b.width = 335; b.height = 480;
+    $(".bower .smile").remove();
+  }
+} catch (e) { }
+
 /* ===== Trang, mục lục, điều hướng ===== */
 const pages = $$(".page");
 const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }) };
