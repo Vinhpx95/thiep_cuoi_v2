@@ -1,4 +1,4 @@
-/* Thiệp cưới · mẫu "giấy xếp nổi" — hiệu ứng & chức năng (không cần sửa) */
+/* Thiệp cưới · mẫu "chibi hoa hồng" — hiệu ứng & chức năng (không cần sửa) */
 const C = window.CONFIG;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const pad = n => String(n).padStart(2, "0");
@@ -59,16 +59,32 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-go]"
 
 /* Mỗi trang "dựng" hình khi lướt tới */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .22 });
+/* Các khối trong một trang hiện lần lượt */
+pages.forEach(p => p.querySelectorAll(".pop-in").forEach((el, i) => el.style.setProperty("--d", (.12 + i * .14).toFixed(2) + "s")));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Cánh hoa hồng rơi nhẹ */
+function petals() {
+  if (reduceMotion) return;
+  const box = $("#petals"), n = innerWidth < 500 ? 9 : 13;
+  box.innerHTML = Array.from({ length: n }, () => {
+    const r = Math.random;
+    return `<i style="left:${(r() * 96).toFixed(1)}%;--s:${(9 + r() * 8).toFixed(1)}px;--t:${(11 + r() * 9).toFixed(1)}s;--d:${(-r() * 16).toFixed(1)}s;--x:${((r() - .5) * 120).toFixed(0)}px"></i>`;
+  }).join("");
+}
 
 /* ===== Mở thiệp ===== */
 let opened = false;
-$("#opener").onclick = () => {
+function openCard() {
   if (opened) return; opened = true;
   playMusic();
   $("#opener").classList.add("open");
-  setTimeout(() => { $("#opener").classList.add("gone"); document.body.classList.remove("locked"); pages.forEach(p => io.observe(p)) }, 1150);
-  setTimeout(() => $("#opener").remove(), 2200);
-};
+  setTimeout(() => { $("#opener").classList.add("gone"); document.body.classList.remove("locked"); pages.forEach(p => io.observe(p)); petals() }, reduceMotion ? 0 : 1650);
+  setTimeout(() => $("#opener").remove(), reduceMotion ? 50 : 2600);
+}
+$("#opener").onclick = openCard;
+$("#opener").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard() } };
+$("#opener").focus();
 
 /* ===== Nhạc nền (chỉ phát được sau một lần chạm) ===== */
 const bgm = $("#bgm"), musicBtn = $("#musicBtn"); let musicWanted = true, fadeT = null;
@@ -90,7 +106,9 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) bgm.p
 /* ===== Ảnh ===== */
 const photo = (src, i) => src ? `<div class="ph" style="background-image:url('${esc(src)}')"></div>`
   : `<div class="ph"><div><div class="mk">囍</div><div class="hint">${i == null ? "Ảnh cưới" : "Ảnh " + pad(i + 1)}</div></div></div>`;
-$("#savePhoto").innerHTML = photo(C.savePhoto);
+/* Chưa có ảnh cưới thì dùng ảnh chibi của hai bạn */
+$("#savePhoto").innerHTML = C.savePhoto ? photo(C.savePhoto)
+  : `<div class="ph chibi-ph"><img src="assets/images/chibi/couple-stand.webp" alt="Chibi cô dâu chú rể" width="768" height="1100" loading="lazy"></div>`;
 const ALB = (C.album && C.album.length) ? C.album : Array(6).fill("");
 let cur = 0;
 function showAlbum(i) { cur = (i + ALB.length) % ALB.length; $("#albumMain").innerHTML = photo(ALB[cur], cur);
@@ -134,10 +152,21 @@ function renderTimeline(S) {
   });
   $("#timeline").innerHTML = html;
 }
+/* Lịch tháng cưới: khoanh ngày chính, viền nét đứt các ngày tiệc khác */
+function renderCalendar(S) {
+  const main = S.events[S.main], md = new Date(main.date + "T00:00:00"), y = md.getFullYear(), m = md.getMonth();
+  const evDays = new Set(S.events.filter(e => { const d = new Date(e.date + "T00:00:00"); return d.getFullYear() === y && d.getMonth() === m }).map(e => +e.date.slice(8)));
+  const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+  let cells = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map(w => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(first);
+  for (let d = 1; d <= days; d++) cells += `<span${d === md.getDate() ? ' class="on"' : evDays.has(d) ? ' class="ev"' : ""}>${d}</span>`;
+  const others = S.events.filter(e => e !== main).map(e => `${esc(e.name)} ${+e.date.slice(8)}/${+e.date.slice(5, 7)}`).join(" · ");
+  $("#calendar").innerHTML = `<div class="cal-head">Tháng ${m + 1} · ${y}</div><div class="cal-grid">${cells}</div>` +
+    `<div class="cal-note">● ${esc(main.name)}${others ? " &nbsp;◌ " + others : ""}</div>`;
+}
 function applySide(k, animate) {
   SIDE = k; const S = C.sides[k];
   const paint = () => {
-    renderMain(S); renderTimeline(S);
+    renderMain(S); renderTimeline(S); renderCalendar(S);
     $("#rEvent").innerHTML = S.events.map((e, i) => `<option${i === S.main ? " selected" : ""}>${esc(e.name)}</option>`).join("") + (S.events.length > 1 ? "<option>Cả hai</option>" : "");
     $$("[data-s=who]").forEach(el => el.textContent = S.who);
   };
