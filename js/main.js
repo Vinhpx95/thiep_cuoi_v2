@@ -40,11 +40,21 @@ function gcal(e, S) { const st = new Date(`${e.date}T${e.time}:00+07:00`), en = 
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${e.name} · ${C.namesShort}`) + "&dates=" + f(st) + "/" + f(en) +
     "&location=" + encodeURIComponent(C[S.addrKey]) + "&details=" + encodeURIComponent("Thiệp cưới · " + C.namesShort + " · " + S.place) }
 
-/* Thử ảnh GIF: thêm ?gif=1 vào link để trang Tham dự và Cảm ơn dùng GIF thay cho hiệu ứng CSS */
+/* Thử ảnh GIF: thêm ?gif=1 vào link.
+   Bìa: cô dâu chú rể bước đi thật (GIF từ video), đến nơi thì đứng yên. Tham dự, Cảm ơn: GIF thay cho hiệu ứng CSS */
 try {
   if (new URLSearchParams(location.search).get("gif") === "1") {
     document.body.classList.add("use-gif");
-    const w = $(".wave-stage .chibi"); w.src = "assets/images/chibi/vay-tay.gif"; w.width = 397; w.height = 510;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      [[".from-left .chibi", "co-dau-di.gif", 333, 480], [".from-right .chibi", "chu-re-di.gif", 211, 480]].forEach(([sel, gif, gw, gh]) => {
+        const im = $(sel), still = [im.getAttribute("src"), im.width, im.height], walker = im.closest(".walker");
+        im.src = "assets/images/chibi/" + gif; im.width = gw; im.height = gh;
+        walker.addEventListener("animationend", e => {
+          if (e.target !== walker) return;
+          im.src = still[0]; im.width = still[1]; im.height = still[2]; walker.classList.add("arrived");
+        });
+      });
+    const w = $(".wave-stage .chibi"); w.src = "assets/images/chibi/vay-tay.gif"; w.width = 358; w.height = 440;
     const b = $(".bower .chibi"); b.src = "assets/images/chibi/cui-chao.gif"; b.width = 335; b.height = 480;
     $(".bower .smile").remove();
   }
