@@ -24,7 +24,7 @@ window.CONFIG = {
          rsvp: false = không đưa vào ô "Dự tiệc" khi xác nhận tham dự */
       events: [
         { name: "Tiệc đãi khách", date: "2027-02-28", time: "15:30", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
-        { name: "Lễ Ăn Hỏi & Đón Dâu", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, rước dâu về nhà trai", rsvp: false }
+        { name: "Lễ Ăn Hỏi & Đón Dâu", date: "2027-03-01", time: "09:45", welcome: "Rước dâu về nhà trai", rsvp: false }
       ]
     },
     gai: {
