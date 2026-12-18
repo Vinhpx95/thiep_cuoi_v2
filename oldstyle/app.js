@@ -75,7 +75,9 @@ function petals() {
 /* ===== Mở thiệp ===== */
 let opened = false;
 function openCard() {
-  if (opened) return; opened = true;
+  /* Đã mở rồi (khách bấm "Về đầu thiệp" rồi bấm lại): chỉ chuyển sang trang Lời mời */
+  if (opened) { if (musicWanted && bgm.paused) playMusic(); go("loimoi"); return }
+  opened = true;
   playMusic();
   document.body.classList.remove("locked");
   setTimeout(() => go("loimoi"), 60);
