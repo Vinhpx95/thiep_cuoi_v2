@@ -17,7 +17,7 @@ Thiệp cưới online một trang theo phong cách giấy cắt: nền giấy k
 
 ## Các trang
 
-Bìa → Lời mời → Hai bên gia đình → Thời gian & địa điểm (đếm ngược, lịch tháng) → Thông tin tiệc cưới (lịch trình) → Lời chúc → Xác nhận tham dự → Quà mừng cưới → Lời cảm ơn.
+Bìa → Lời mời → Hai bên gia đình → Thời gian & địa điểm (đếm ngược, lịch tháng) → Lịch trình ngày cưới (lịch trình) → Lời chúc → Xác nhận tham dự → Quà mừng cưới → Lời cảm ơn.
 
 Các trang thời gian, tiệc và xác nhận tham dự có tab **Nhà trai / Nhà gái**. Lịch trình được tạo tự động từ `sides.*.events` trong `config.js`.
 

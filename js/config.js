@@ -5,8 +5,8 @@
 window.CONFIG = {
   bride: "Thanh Hằng", brideFull: "Tạ Thị Thanh Hằng",
   groom: "Xuân Vinh",  groomFull: "Phạm Xuân Vinh",
-  weddingISO: "2026-12-27T11:00:00+07:00",   // ngày giờ Lễ Thành Hôn (dùng cho đếm ngược)
-  weekday: "Chủ nhật", city: "Hà Nội", rsvpBy: "20.12.2026",
+  weddingISO: "2027-02-28T00:00:00+07:00",   // ngày Tiệc đãi khách (bìa, đếm ngược, lịch tháng)
+  weekday: "Chủ nhật", city: "Hà Nội", rsvpBy: "21.02.2027",
 
   brideFather: "Tạ Minh Tiến", brideMother: "Phí Thị Tuyến", brideAddr: "Ngọc Bài, Xã Kiều Phú, Tp. Hà Nội",
   groomFather: "Phạm Văn Quyết", groomMother: "Đỗ Thị Châm", groomAddr: "Tân Thịnh, TT. Kép, Tp. Bắc Ninh", groomMap: "https://goo.gl/maps/1FDgqYHNHwwGNDHS8",
@@ -19,20 +19,22 @@ window.CONFIG = {
       who: "nhà trai", place: "Tư gia nhà trai", addrKey: "groomAddr",
       contactLabel: "Zalo chú rể", phoneKey: "groomPhone",
       gift: { title: "Mừng cưới chú rể", who: "chú rể", bank: "groomBank", name: "groomAccName", no: "groomAccNo" },
-      main: 1,   // sự kiện chính (dùng cho đếm ngược)
+      main: 0,   // sự kiện chính: trang "Thời gian & địa điểm", đếm ngược, lịch tháng
+      /* time: giờ cụ thể "HH:MM"; không có giờ cụ thể thì để trống time, ghi timeText (hiện trên thiệp) và timeShort (cột giờ ở lịch trình)
+         rsvp: false = không đưa vào ô "Dự tiệc" khi xác nhận tham dự */
       events: [
-        { name: "Tiệc thân mật", sub: "Tối hôm trước", date: "2026-12-26", time: "16:00", welcome: "Kính mời dùng bữa cơm thân mật" },
-        { name: "Lễ Thành Hôn", sub: "Tiệc cưới", date: "2026-12-27", time: "11:00", welcome: "Đón khách từ 10:00" }
+        { name: "Tiệc đãi khách", date: "2027-02-28", timeText: "Trưa & chiều tối", timeShort: "Cả ngày", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
+        { name: "Lễ Ăn Hỏi & Đón Dâu", note: "Nội bộ gia đình", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, rước dâu về nhà trai", rsvp: false }
       ]
     },
     gai: {
       who: "nhà gái", place: "Tư gia nhà gái", addrKey: "brideAddr",
       contactLabel: "Zalo cô dâu", phoneKey: "bridePhone",
       gift: { title: "Mừng cưới cô dâu", who: "cô dâu", bank: "brideBank", name: "brideAccName", no: "brideAccNo" },
-      main: 1,
+      main: 0,
       events: [
-        { name: "Tiệc thân mật", sub: "Tối hôm trước", date: "2026-12-26", time: "16:00", welcome: "Kính mời dùng bữa cơm thân mật" },
-        { name: "Lễ Vu Quy", sub: "Tiệc cưới", date: "2026-12-27", time: "08:00", welcome: "Đón khách từ 07:00" }
+        { name: "Tiệc đãi khách", date: "2027-02-28", timeText: "Trưa & chiều tối", timeShort: "Cả ngày", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
+        { name: "Lễ Ăn Hỏi & Đón Dâu", note: "Nội bộ gia đình", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, nhà trai đến rước dâu", rsvp: false }
       ]
     }
   },

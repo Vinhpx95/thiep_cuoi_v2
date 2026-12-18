@@ -311,3 +311,7 @@ html.book-mode,html.book-mode body{height:100%;overflow:hidden;overscroll-behavi
 .toast.tip::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#fbf1e3;box-shadow:0 0 0 4px rgba(251,241,227,.22);animation:tipSwipe 1.6s cubic-bezier(.4,0,.3,1) infinite}
 @keyframes tipSwipe{0%{transform:translateX(8px);opacity:0}20%{opacity:1}70%{transform:translateX(-8px);opacity:1}100%{transform:translateX(-8px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.toast.tip::before{animation:none}}
+/* Sự kiện không có giờ cụ thể ("Trưa & chiều tối") và dòng ghi chú dưới tên lễ */
+.ev-meta b.txt{font-size:25px;line-height:1.15;letter-spacing:0;text-transform:none;margin-top:4px}
+.ev-note{font-family:var(--it);font-style:italic;color:var(--mute);font-size:17px;margin:-4px 0 6px}
+.tl-row time.txt{font-size:18px;line-height:1.25;padding-top:2px}

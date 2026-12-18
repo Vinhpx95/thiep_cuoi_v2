@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Thiệp cưới Xuân Vinh & Thanh Hằng · 27.12.2026">
+<meta name="description" content="Thiệp cưới Xuân Vinh & Thanh Hằng · 28.02.2027">
 <meta property="og:title" content="Thiệp cưới · Xuân Vinh & Thanh Hằng">
 <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình trong ngày trọng đại của Xuân Vinh & Thanh Hằng">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://vinhpx95.github.io/thiep_cuoi_v2/oldstyle/img/og-cover.jpg">
+<meta property="og:image" content="https://vinhpx95.github.io/thiep_cuoi_v2/oldstyle/img/og-cover.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://vinhpx95.github.io/thiep_cuoi_v2/">
@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Infant:ital,wght@1,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&text=%E5%9B%8D&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="oldstyle/img/di-cung.webp">
-<link rel="stylesheet" href="oldstyle/style.css?v=14">
+<link rel="stylesheet" href="oldstyle/style.css?v=15">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="locked">
@@ -92,9 +92,9 @@
 </section>
 
 <!-- 5. THÔNG TIN TIỆC CƯỚI -->
-<section class="page" id="tiec" data-title="Thông tin tiệc cưới">
-  <h2 class="title rv">Thông tin tiệc cưới</h2>
-  <p class="lead it rv">Trân trọng kính mời</p>
+<section class="page" id="tiec" data-title="Lịch trình ngày cưới">
+  <h2 class="title rv">Lịch trình ngày cưới</h2>
+  <p class="lead it rv">Trân trọng kính báo</p>
   <div class="tabs rv" role="tablist" aria-label="Chọn nhà trai hoặc nhà gái"><button type="button" role="tab" data-side="trai">Nhà trai</button><button type="button" role="tab" data-side="gai">Nhà gái</button></div>
   <div class="swap rv" id="partyEvent"></div>
   <figure class="art bleed rv"><img src="oldstyle/img/tiec.webp" alt="Bàn tiệc phủ khăn đỏ trước bình phong gỗ" width="1200" height="800" loading="lazy"></figure>
@@ -200,8 +200,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 👉 Thông tin thiệp (tên, ngày, địa chỉ, tài khoản…) sửa trong js/config.js -->
-<script src="js/config.js?v=18"></script>
-<script src="oldstyle/app.js?v=12"></script>
+<script src="js/config.js?v=19"></script>
+<script src="oldstyle/app.js?v=13"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -36,8 +36,11 @@ try { const h = decodeURIComponent(location.hash.slice(1)).trim(); if (h) { cons
 
 const mapUrl = k => C[k.replace("Addr", "Map")] || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C[k]);
 const zaloUrl = p => filled(p) ? "https://zalo.me/" + String(p).replace(/\D/g, "") : null;
-function gcal(e, S) { const st = new Date(`${e.date}T${e.time}:00+07:00`), en = new Date(st.getTime() + 3 * 3600e3), f = x => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${e.name} · ${C.namesShort}`) + "&dates=" + f(st) + "/" + f(en) +
+function gcal(e, S) { const f = x => x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  let dates;
+  if (e.time) { const st = new Date(`${e.date}T${e.time}:00+07:00`); dates = f(st) + "/" + f(new Date(st.getTime() + 3 * 3600e3)) }
+  else { const d = new Date(e.date + "T00:00:00Z"), n = new Date(d.getTime() + 864e5), g = x => x.toISOString().slice(0, 10).replace(/-/g, ""); dates = g(d) + "/" + g(n) } /* cả ngày */
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${e.name} · ${C.namesShort}`) + "&dates=" + dates +
     "&location=" + encodeURIComponent(C[S.addrKey]) + "&details=" + encodeURIComponent("Thiệp cưới · " + C.namesShort + " · " + S.place) }
 
 /* ===== Trang, mục lục, điều hướng ===== */
@@ -251,26 +254,26 @@ const ICON_MAP = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7
 const ICON_CAL = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
 function evCard(e, S) {
   const ed = new Date(e.date + "T00:00:00");
-  return `<div class="ev-name">${esc(e.name)}</div>
-    <div class="ev-big"><div class="ev-day">${pad(ed.getDate())}</div><div class="ev-meta"><span>${WD[ed.getDay()]}</span><span>Tháng ${pad(ed.getMonth() + 1)} · ${ed.getFullYear()}</span><b>${esc(e.time)}</b></div></div>
+  return `<div class="ev-name">${esc(e.name)}</div>${e.note ? `<div class="ev-note">${esc(e.note)}</div>` : ""}
+    <div class="ev-big"><div class="ev-day">${pad(ed.getDate())}</div><div class="ev-meta"><span>${WD[ed.getDay()]}</span><span>Tháng ${pad(ed.getMonth() + 1)} · ${ed.getFullYear()}</span>${e.time ? `<b>${esc(e.time)}</b>` : `<b class="txt">${esc(e.timeText || "")}</b>`}</div></div>
     <div class="ev-lunar">${lunarText(ed)}</div>
     <div class="ev-place"><b>${esc(S.place)}</b>${esc(C[S.addrKey])}</div>
     <div class="links"><a class="go" target="_blank" rel="noopener" href="${esc(mapUrl(S.addrKey))}">${ICON_MAP}Chỉ đường</a><a target="_blank" rel="noopener" href="${esc(gcal(e, S))}">${ICON_CAL}Lưu vào lịch</a></div>`;
 }
 function renderMain(S) { $("#mainEvent").innerHTML = evCard(S.events[S.main], S) }
-/* Trang tiệc: tiệc thân mật (các sự kiện không phải lễ chính) */
+/* Trang lịch trình: sự kiện còn lại (không phải sự kiện chính) */
 function renderParty(S) { $("#partyEvent").innerHTML = evCard(S.events.find((x, i) => i !== S.main) || S.events[S.main], S) }
 function renderTimeline(S) {
-  const evs = [...S.events].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const evs = [...S.events].sort((a, b) => (a.date + (a.time || "00:00")).localeCompare(b.date + (b.time || "00:00")));
   let html = "", lastDate = "";
   evs.forEach(e => {
     const ed = new Date(e.date + "T00:00:00");
     if (e.date !== lastDate) { lastDate = e.date; html += `<div class="tl-day">${WD[ed.getDay()]} · ${pad(ed.getDate())}/${pad(ed.getMonth() + 1)}/${ed.getFullYear()}</div>` }
     const m = /đón khách từ\s*(\d{1,2}:\d{2})/i.exec(e.welcome || "");
     if (m) html += `<div class="tl-row"><time>${m[1]}</time><div><b>Đón khách</b><span>${esc(S.place)}</span></div></div>`;
-    html += `<div class="tl-row"><time>${esc(e.time)}</time><div><b>${esc(e.name)}</b><span>${esc(m ? e.sub : (e.welcome || e.sub))}</span></div></div>`;
+    html += `<div class="tl-row"><time${e.time ? "" : ' class="txt"'}>${esc(e.time || e.timeShort || "")}</time><div><b>${esc(e.name)}</b><span>${esc([e.timeText, e.note].filter(Boolean).join(" · ") || (m ? e.sub : (e.welcome || e.sub)) || "")}</span></div></div>`;
   });
-  $("#timeline").innerHTML = `<div class="tl-day" style="margin-top:4px;text-align:center">Lịch trình ngày vui</div>` + html;
+  $("#timeline").innerHTML = html;
 }
 /* Lịch tháng cưới: khoanh ngày chính, viền nét đứt ngày tiệc khác */
 function renderCalendar(S) {
@@ -287,7 +290,8 @@ function applySide(k, animate) {
   SIDE = k; const S = C.sides[k];
   const paint = () => {
     renderMain(S); renderParty(S); renderTimeline(S); renderCalendar(S);
-    $("#rEvent").innerHTML = S.events.map((e, i) => `<option${i === S.main ? " selected" : ""}>${esc(e.name)}</option>`).join("") + (S.events.length > 1 ? "<option>Cả hai</option>" : "");
+    const rv = S.events.filter(e => e.rsvp !== false);
+    $("#rEvent").innerHTML = rv.map(e => `<option${e === S.events[S.main] ? " selected" : ""}>${esc(e.name)}</option>`).join("") + (rv.length > 1 ? "<option>Cả hai</option>" : "");
     $$("[data-s=who]").forEach(el => el.textContent = S.who);
   };
   $$(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.side === k));
