@@ -107,6 +107,7 @@ function begin(i, cy, show = true) {
   const leaf = fwd ? from : to, under = fwd ? to : from;
   from.classList.remove("cur"); leaf.classList.add("leaf"); under.classList.add("under");
   T = { i, fwd, leaf, under, cy, W: book.clientWidth, H: book.clientHeight };
+  if (show && $("#toast").classList.contains("tip")) $("#toast").classList.remove("show");
   book.classList.add("turning");
   drawFold(fwd ? { x: T.W, y: cy } : { x: -T.W, y: cy });
 }
@@ -180,29 +181,16 @@ setCurrent(0); requestAnimationFrame(() => pages[0].classList.add("in"));
   /* bỏ qua cú bấm sinh ra ngay sau khi vừa kéo lật */
   book.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false } }, true);
   addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input,textarea,select") || !gs.hidden || menu.classList.contains("open") || $(".guide")) return;
+    if (e.target.closest && e.target.closest("input,textarea,select") || !gs.hidden || menu.classList.contains("open")) return;
     if (e.key === "ArrowRight") cur === 0 ? openCard() : flipTo(cur + 1); else if (e.key === "ArrowLeft") flipTo(cur - 1) });
 })();
 
-/* Lần đầu mở thiệp: hộp hướng dẫn vuốt để lật trang (mỗi máy chỉ hiện một lần) */
-function showGuide(after) {
-  let seen = false; try { seen = localStorage.getItem("thiep-guide") === "1" } catch (e) { }
-  if (seen) { after(); return }
+/* Mở thiệp xong: một dòng nhắc nhỏ ở đáy màn hình, tự ẩn */
+function showTip() {
   const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
-  const g = document.createElement("div");
-  g.className = "guide"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "guideT");
-  g.innerHTML = `<div class="guide-card">
-    <div class="guide-anim" aria-hidden="true"><span class="g-page"></span><span class="g-curl"></span><span class="g-dot"></span></div>
-    <h3 id="guideT">Lật thiệp như lật sách</h3>
-    <p>${fine ? "Kéo mép giấy sang trái (hoặc bấm phím →) để xem trang sau, kéo sang phải để quay lại." : "Vuốt sang trái để xem trang sau,<br>vuốt sang phải để quay lại."}</p>
-    <button class="btn" type="button">Đã hiểu</button></div>`;
-  document.body.appendChild(g); g.querySelector("button").focus();
-  const close = () => { if (!g.isConnected) return; g.remove(); try { localStorage.setItem("thiep-guide", "1") } catch (e) { }
-    pages[cur].focus({ preventScroll: true }); after() };
-  g.addEventListener("click", close);
-  g.addEventListener("keydown", e => { if (e.key === "Escape") close() });
+  toast(fine ? "Kéo mép giấy hoặc bấm phím → để lật trang" : "Vuốt sang trái để lật trang", 4200, true);
 }
-/* Sau hướng dẫn: góc tờ Lời mời tự cuộn lên một chút rồi hạ xuống, cho khách thấy tờ giấy kéo lật được */
+/* Cùng lúc: góc tờ Lời mời tự cuộn lên một chút rồi hạ xuống, cho khách thấy tờ giấy kéo lật được */
 let hinted = false;
 function hintFlip() {
   if (hinted || reduceMotion) return; hinted = true;
@@ -230,8 +218,8 @@ function startOpen() {
   playMusic();
   document.body.classList.remove("locked");
   setTimeout(petals, reduceMotion ? 0 : 900);
-  /* đợi tờ bìa lật xong mới hiện hướng dẫn */
-  const guideWhenIdle = () => busy ? setTimeout(guideWhenIdle, 120) : showGuide(hintFlip);
+  /* đợi tờ bìa lật xong mới nhắc cách lật */
+  const guideWhenIdle = () => busy ? setTimeout(guideWhenIdle, 120) : (showTip(), hintFlip());
   setTimeout(guideWhenIdle, reduceMotion ? 300 : 1000);
 }
 function openCard() {
@@ -321,7 +309,7 @@ $$(".tabs button").forEach(b => b.onclick = () => { if (b.dataset.side !== SIDE)
 applySide((() => { try { return new URLSearchParams(location.search).get("nha") === "gai" ? "gai" : "trai" } catch (e) { return "trai" } })());
 
 /* ===== Sao chép + thông báo ===== */
-function toast(t, ms = 1900) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), ms) }
+function toast(t, ms = 1900, tip = false) { const el = $("#toast"); el.textContent = t; el.classList.toggle("tip", tip); el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), ms) }
 async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Đã sao chép ♡") } catch (e) { toast("Không sao chép được — quý khách chép tay giúp nhé") } }
 const setZalo = (a, phone) => { const u = zaloUrl(phone); a.hidden = !u; if (u) a.href = u };
 
