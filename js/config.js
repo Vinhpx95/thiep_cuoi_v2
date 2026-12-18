@@ -34,7 +34,7 @@ window.CONFIG = {
       main: 0,
       events: [
         { name: "Tiệc đãi khách", date: "2027-02-28", time: "15:30", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
-        { name: "Lễ Ăn Hỏi & Đón Dâu", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, nhà trai đến rước dâu", rsvp: false }
+        { name: "Lễ Ăn Hỏi & Đón Dâu", date: "2027-03-01", time: "09:45", welcome: "Nhà trai đến rước dâu", rsvp: false }
       ]
     }
   },
