@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Thiệp cưới Xuân Vinh & Thanh Hằng · 27.12.2026">
+<meta property="og:title" content="Thiệp cưới · Xuân Vinh & Thanh Hằng">
+<meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình trong ngày trọng đại của Xuân Vinh & Thanh Hằng">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vinhpx95.github.io/thiep_cuoi_v2/oldstyle/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vinhpx95.github.io/thiep_cuoi_v2/oldstyle/">
+<meta name="claude:search" content="Thiệp cưới online phong cách giấy cắt cổ điển, nền giấy kem và đỏ đô, nhân vật cô dâu áo dài trắng và chú rể áo dài đỏ đội khăn đóng. Người xem mở thiệp, xem lời mời, hai bên gia đình, thời gian địa điểm có đếm ngược và lịch tháng, gửi lời chúc, xác nhận tham dự và mở phong bì mừng cưới. Còn gọi là wedding invitation, thiệp mời điện tử.">
+<meta name="theme-color" content="#7a1f2b">
+<title>Thiệp cưới · Xuân Vinh & Thanh Hằng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2231%22%20fill%3D%22%237a1f2b%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-size%3D%2236%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f7f0e4%22%20font-family%3D%22Noto%20Serif%20TC%2CSimSun%2Cserif%22%20font-weight%3D%22700%22%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Infant:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&text=%E5%9B%8D&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/di-cung.webp">
+<link rel="stylesheet" href="style.css?v=3">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="locked">
+
+<!-- Nút nổi: nhạc + mục lục -->
+<button id="musicBtn" class="fab music" type="button" aria-label="Bật/tắt nhạc nền"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+<button id="menuBtn" class="fab menu-btn" type="button" aria-label="Mục lục" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav class="menu" id="menu" aria-label="Mục lục thiệp"><div class="menu-in"><div class="menu-mark">囍</div><ol id="menuList"></ol></div></nav>
+<!-- 👉 Nhạc nền: thay file assets/audio/background.mp3 -->
+<audio id="bgm" src="../assets/audio/background.mp3" loop preload="none"></audio>
+<div id="petals" aria-hidden="true"></div>
+
+<main class="card" id="card">
+
+<!-- 1. BÌA -->
+<section class="page cover" id="bia" data-title="Bìa thiệp">
+  <div class="cv-head">
+    <div class="eyebrow rv">Thiệp cưới</div>
+    <h1 class="names rv"><span data-k="groom"></span><span data-k="bride"></span></h1>
+  </div>
+  <div class="cv-pic rv"><img src="img/di-cung.webp" alt="Cô dâu chú rể nắm tay nhau bước lên thềm đỏ" width="1100" height="1100" fetchpriority="high"></div>
+  <div class="cv-band">
+    <div class="eyebrow light rv">Trân trọng kính mời</div>
+    <div class="guest rv" data-guest>Quý khách</div>
+    <button class="btn-open rv" type="button" id="openBtn">Mở thiệp <span aria-hidden="true">→</span></button>
+    <div class="open-hint rv">hoặc vuốt lên để mở thiệp</div>
+  </div>
+</section>
+
+<!-- 2. LỜI MỜI -->
+<section class="page" id="loimoi" data-title="Lời mời">
+  <div class="eyebrow rv">Trân trọng kính mời</div>
+  <h2 class="guest-title rv" data-guest>Quý khách</h2>
+  <p class="lead rv">Đến chung vui cùng gia đình<br>trong ngày trọng đại của chúng mình</p>
+  <div class="date-chip rv"><span data-k="weekday"></span><b data-k="dateDots"></b></div>
+  <figure class="art bleed fade-top rv"><img src="img/loi-moi.webp" alt="Cô dâu chú rể đứng trước cửa nhà, chú rể đưa tay mời" width="1000" height="1281" loading="lazy"></figure>
+</section>
+
+<!-- 3. HAI BÊN GIA ĐÌNH -->
+<section class="page" id="giadinh" data-title="Hai bên gia đình">
+  <h2 class="title rv">Hai bên gia đình</h2>
+  <div class="fam rv">
+    <div class="eyebrow">Nhà trai</div>
+    <div class="parents"><span>Ông <b data-k="groomFather"></b></span><span>Bà <b data-k="groomMother"></b></span></div>
+    <div class="addr" data-k="groomAddr"></div>
+  </div>
+  <figure class="art bleed wide rv"><img src="img/gia-dinh.webp" alt="Kiệu hoa đi qua cầu, nối hai ngôi nhà" width="1400" height="788" loading="lazy"></figure>
+  <div class="fam right rv">
+    <div class="eyebrow">Nhà gái</div>
+    <div class="parents"><span>Ông <b data-k="brideFather"></b></span><span>Bà <b data-k="brideMother"></b></span></div>
+    <div class="addr" data-k="brideAddr"></div>
+  </div>
+  <div class="couple rv">
+    <p>Hân hạnh báo tin lễ thành hôn của con chúng tôi</p>
+    <div class="cp"><small>Chú rể</small><b data-k="groomFull"></b></div>
+    <div class="cp-mark">囍</div>
+    <div class="cp"><small>Cô dâu</small><b data-k="brideFull"></b></div>
+  </div>
+</section>
+
+<!-- 4. THỜI GIAN & ĐỊA ĐIỂM -->
+<section class="page" id="thoigian" data-title="Thời gian &amp; địa điểm">
+  <h2 class="title rv">Thời gian &amp; địa điểm</h2>
+  <div class="tabs rv" role="tablist" aria-label="Chọn nhà trai hoặc nhà gái"><button type="button" role="tab" data-side="trai">Nhà trai</button><button type="button" role="tab" data-side="gai">Nhà gái</button></div>
+  <div class="swap rv" id="mainEvent"></div>
+  <div class="cd rv" id="cd" aria-label="Đếm ngược đến ngày cưới">
+    <div><b id="cdD">0</b><span>Ngày</span></div><div><b id="cdH">00</b><span>Giờ</span></div><div><b id="cdM">00</b><span>Phút</span></div><div><b id="cdS">00</b><span>Giây</span></div>
+  </div>
+  <div class="calendar swap rv" id="calendar"></div>
+</section>
+
+<!-- 5. THÔNG TIN TIỆC CƯỚI -->
+<section class="page" id="tiec" data-title="Thông tin tiệc cưới">
+  <h2 class="title rv">Thông tin tiệc cưới</h2>
+  <p class="lead it rv">Trân trọng kính mời</p>
+  <div class="tabs rv" role="tablist" aria-label="Chọn nhà trai hoặc nhà gái"><button type="button" role="tab" data-side="trai">Nhà trai</button><button type="button" role="tab" data-side="gai">Nhà gái</button></div>
+  <div class="swap rv" id="partyEvent"></div>
+  <figure class="art bleed rv"><img src="img/tiec.webp" alt="Bàn tiệc phủ khăn đỏ trước bình phong gỗ" width="1200" height="800" loading="lazy"></figure>
+  <div class="timeline swap rv" id="timeline"></div>
+</section>
+
+<!-- 6. LỜI CHÚC -->
+<section class="page" id="loichuc" data-title="Lời chúc">
+  <h2 class="title rv">Lời chúc dành<br>cho chúng mình</h2>
+  <div class="window rv">
+    <svg class="roof" viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4 62Q30 56 40 40L52 22H268l12 18q10 16 36 22z" fill="#efe3cf" stroke="#c9b38f" stroke-width="1.2"/>
+      <path d="M40 40H280" stroke="#c9b38f" stroke-width="1"/>
+      <g stroke="#d9c6a4" stroke-width="1">
+        <path d="M70 22v18M96 22v18M122 22v18M148 22v18M174 22v18M200 22v18M226 22v18M252 22v18"/>
+      </g>
+      <path d="M2 64Q2 54 10 54" fill="none" stroke="#c9b38f" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M318 64Q318 54 310 54" fill="none" stroke="#c9b38f" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="20" y="60" width="280" height="9" fill="#7a1f2b"/>
+    </svg>
+    <div class="frame">
+      <div class="wish-q">“</div>
+      <p class="wish-text" id="wishText">Hãy gửi những lời chúc tốt đẹp nhất tới cô dâu chú rể nhé!</p>
+      <div class="wish-from" id="wishFrom"></div>
+      <div class="wish-seal">囍</div>
+    </div>
+    <div class="sill"></div>
+  </div>
+  <form class="wish-form" id="wishForm" hidden>
+    <input id="wName" type="text" placeholder="Tên của quý khách" required autocomplete="name">
+    <textarea id="wMsg" rows="3" placeholder="Chúc hai bạn trăm năm hạnh phúc!" required></textarea>
+    <button class="btn" type="submit">Gửi lời chúc</button>
+  </form>
+  <button class="btn rv" type="button" id="wishOpen">Gửi lời chúc</button>
+  <div class="sent" id="wishSent" hidden>
+    <p>Cảm ơn quý khách! Lời chúc đã được soạn sẵn, quý khách bấm nút dưới để sao chép và gửi qua Zalo cho cô dâu chú rể nhé.</p>
+    <div class="row"><button class="btn" type="button" id="wishCopy">Sao chép lời chúc</button><a class="btn line" id="wishZalo" target="_blank" rel="noopener" hidden>Mở Zalo</a></div>
+  </div>
+</section>
+
+<!-- 7. XÁC NHẬN THAM DỰ -->
+<section class="page" id="thamdu" data-title="Xác nhận tham dự">
+  <h2 class="title rv">Xác nhận tham dự</h2>
+  <p class="lead it rv">Quý khách sẽ đến chung vui chứ?</p>
+  <form class="rsvp rv" id="rsvpForm">
+    <div class="tabs mini" role="tablist" aria-label="Quý khách là khách mời bên nào"><button type="button" role="tab" data-side="trai">Khách nhà trai</button><button type="button" role="tab" data-side="gai">Khách nhà gái</button></div>
+    <div class="radios">
+      <label><input type="radio" name="att" id="attYes" value="yes" checked><span>Sẽ tham dự</span></label>
+      <label><input type="radio" name="att" id="attNo" value="no"><span>Xin phép vắng</span></label>
+    </div>
+    <label class="fl">Tên quý khách<input type="text" id="rName" required placeholder="Nguyễn Văn A" autocomplete="name"></label>
+    <div class="two" id="yesFields">
+      <label class="fl">Dự tiệc<select id="rEvent"></select></label>
+      <label class="fl">Số người<select id="rNum"><option>1 người</option><option selected>2 người</option><option>3 người</option><option>4 người</option><option>5 người trở lên</option></select></label>
+    </div>
+    <label class="fl">Lời nhắn <i>(không bắt buộc)</i><textarea id="rMsg" rows="2"></textarea></label>
+    <button class="btn full" type="submit">Gửi hồi đáp</button>
+    <div class="note">Vui lòng hồi đáp trước ngày <b data-k="rsvpBy"></b>.</div>
+  </form>
+  <div class="sent" id="rsvpSent" hidden>
+    <p><b>Xin cảm ơn quý khách!</b> Quý khách vui lòng sao chép lời hồi đáp và gửi qua Zalo cho gia đình <span data-s="who"></span>:</p>
+    <pre class="msgbox" id="rsvpBox"></pre>
+    <div class="row"><button class="btn" type="button" id="rsvpCopy">Sao chép</button><a class="btn line" id="rsvpZalo" target="_blank" rel="noopener" hidden>Mở Zalo</a><button class="btn line" type="button" id="rsvpEdit">Sửa lại</button></div>
+  </div>
+  <figure class="art bleed fade-top rv"><img src="img/tham-du.webp" alt="Cô dâu chú rể đón khách dưới mái hiên treo đèn lồng" width="1300" height="867" loading="lazy"></figure>
+</section>
+
+<!-- 8. QUÀ MỪNG -->
+<section class="page" id="quamung" data-title="Quà mừng cưới">
+  <h2 class="title rv">Quà mừng cưới</h2>
+  <p class="lead it rv">Tình cảm của quý khách là món quà quý nhất.<br>Nếu ở xa, quý khách có thể gửi quà mừng tại đây.</p>
+  <div class="envs rv">
+    <button class="env red" type="button" data-gift="trai"><span class="env-body"><i class="flap"></i><b>囍</b></span><span class="env-lb">Nhà trai</span><small>Chạm để mở</small></button>
+    <button class="env ivory" type="button" data-gift="gai"><span class="env-body"><i class="flap"></i><b>囍</b></span><span class="env-lb">Nhà gái</span><small>Chạm để mở</small></button>
+  </div>
+</section>
+
+<!-- 9. LỜI CẢM ƠN -->
+<section class="page" id="camon" data-title="Lời cảm ơn">
+  <h2 class="title big rv">Lời cảm ơn</h2>
+  <p class="lead rv">Cảm ơn quý khách đã dành thời gian<br>và tình cảm cho hai chúng mình.</p>
+  <p class="lead it rv">Hẹn gặp quý khách trong ngày vui!</p>
+  <figure class="art rv"><img src="img/cam-on.webp" alt="Cô dâu chú rể nắm tay cúi chào cảm ơn" width="1000" height="1250" loading="lazy"></figure>
+  <div class="sign rv"><span data-k="groom"></span><i>·</i><span data-k="bride"></span></div>
+</section>
+
+</main>
+
+<!-- Hộp mừng cưới -->
+<div class="sheet" id="giftSheet" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
+  <div class="sheet-card">
+    <button class="x" type="button" data-close aria-label="Đóng">×</button>
+    <div class="eyebrow" id="gWho"></div>
+    <h3 id="gTitle"></h3>
+    <div class="qr" id="gQR"></div>
+    <div class="bank" id="gBank"></div>
+    <div class="acc" id="gName"></div>
+    <div class="no" id="gNo"></div>
+    <button class="btn" type="button" id="gCopy">Sao chép số tài khoản</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 👉 Thông tin thiệp (tên, ngày, địa chỉ, tài khoản…) sửa trong js/config.js, dùng chung với thiệp chibi -->
+<script src="../js/config.js?v=16"></script>
+<script src="app.js?v=2"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
