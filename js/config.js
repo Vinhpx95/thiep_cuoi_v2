@@ -5,7 +5,7 @@
 window.CONFIG = {
   bride: "Thanh Hằng", brideFull: "Tạ Thị Thanh Hằng",
   groom: "Xuân Vinh",  groomFull: "Phạm Xuân Vinh",
-  weddingISO: "2027-02-28T00:00:00+07:00",   // ngày Tiệc đãi khách (bìa, đếm ngược, lịch tháng)
+  weddingISO: "2027-02-28T15:30:00+07:00",   // ngày giờ Tiệc đãi khách (bìa, đếm ngược, lịch tháng)
   weekday: "Chủ nhật", city: "Hà Nội", rsvpBy: "21.02.2027",
 
   brideFather: "Tạ Minh Tiến", brideMother: "Phí Thị Tuyến", brideAddr: "Ngọc Bài, Xã Kiều Phú, Tp. Hà Nội",
@@ -23,8 +23,8 @@ window.CONFIG = {
       /* time: giờ cụ thể "HH:MM"; không có giờ cụ thể thì để trống time, ghi timeText (hiện trên thiệp) và timeShort (cột giờ ở lịch trình)
          rsvp: false = không đưa vào ô "Dự tiệc" khi xác nhận tham dự */
       events: [
-        { name: "Tiệc đãi khách", date: "2027-02-28", timeText: "Trưa & chiều tối", timeShort: "Cả ngày", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
-        { name: "Lễ Ăn Hỏi & Đón Dâu", note: "Nội bộ gia đình", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, rước dâu về nhà trai", rsvp: false }
+        { name: "Tiệc đãi khách", date: "2027-02-28", time: "15:30", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
+        { name: "Lễ Ăn Hỏi & Đón Dâu", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, rước dâu về nhà trai", rsvp: false }
       ]
     },
     gai: {
@@ -33,8 +33,8 @@ window.CONFIG = {
       gift: { title: "Mừng cưới cô dâu", who: "cô dâu", bank: "brideBank", name: "brideAccName", no: "brideAccNo" },
       main: 0,
       events: [
-        { name: "Tiệc đãi khách", date: "2027-02-28", timeText: "Trưa & chiều tối", timeShort: "Cả ngày", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
-        { name: "Lễ Ăn Hỏi & Đón Dâu", note: "Nội bộ gia đình", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, nhà trai đến rước dâu", rsvp: false }
+        { name: "Tiệc đãi khách", date: "2027-02-28", time: "15:30", welcome: "Mừng cưới cùng họ hàng, làng xóm và bạn bè" },
+        { name: "Lễ Ăn Hỏi & Đón Dâu", date: "2027-03-01", time: "09:45", welcome: "Ăn hỏi gộp đón dâu, nhà trai đến rước dâu", rsvp: false }
       ]
     }
   },
