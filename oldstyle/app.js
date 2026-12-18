@@ -50,13 +50,10 @@ $("#menuList").innerHTML = pages.map(p => `<li><button type="button" data-go="${
 
 /* Dải trang trí ngăn cách các khối: dây kéo dài tới hai mép trang, giữa treo đèn lồng chữ Hỷ */
 const LANTERN = `<svg class="cord" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none">
-  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#4a0f17" stroke-opacity=".22" stroke-width="16" transform="translate(0 3)"/>
-  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#7a1a24" stroke-width="14"/>
-  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#a8283a" stroke-width="11"/>
-  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#c8434e" stroke-width="4.5" transform="translate(0 -1.6)"/>
-  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#f2a7ab" stroke-opacity=".5" stroke-width="1.2" transform="translate(0 -2.6)"/>
-  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#d9b779" stroke-width="1" transform="translate(0 -5.4)"/>
-  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#d9b779" stroke-width="1" transform="translate(0 5.4)"/></g></svg>
+  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#4a0f17" stroke-opacity=".12" stroke-width="7" transform="translate(0 2.5)"/>
+  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#9a2633" stroke-width="5"/>
+  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#c2414c" stroke-width="2.2" transform="translate(0 -.8)"/>
+  <path d="M0 14Q200 58 400 14" vector-effect="non-scaling-stroke" stroke="#f4c3c5" stroke-opacity=".55" stroke-width=".7" transform="translate(0 -1.3)"/></g></svg>
 <svg class="lt" viewBox="0 0 58 112" aria-hidden="true">
   <defs><radialGradient id="ltg" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#d4434c"/><stop offset=".65" stop-color="#a5262f"/><stop offset="1" stop-color="#7a1a24"/></radialGradient></defs>
   <path d="M29 2V15" stroke="#8e2a36" stroke-width="1.6"/><circle cx="29" cy="2.5" r="2.6" fill="#c9a15b"/>
@@ -68,12 +65,12 @@ const LANTERN = `<svg class="cord" viewBox="0 0 400 60" preserveAspectRatio="non
   <path d="M29 74.5V81" stroke="#8e2a36" stroke-width="1.6"/><circle cx="29" cy="82" r="2.6" fill="#c9a15b"/>
   <path d="M25.5 84h7l3.5 24h-14z" fill="#8e2a36"/><path d="M27 86l-1.6 21M29 86v21.5M31 86l1.6 21" stroke="#c2525b" stroke-width=".8"/></svg>
 <svg class="bow" viewBox="0 0 80 50" aria-hidden="true">
-  <defs><linearGradient id="bwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8434e"/><stop offset=".55" stop-color="#a8283a"/><stop offset="1" stop-color="#7a1a24"/></linearGradient></defs>
-  <path d="M37 19L26 37l5-1.2 2.3 4.2L41 21z" fill="#8e1f2a"/><path d="M43 19l11 18-5-1.2-2.3 4.2L39 21z" fill="#7a1a24"/>
-  <path d="M40 16C31 3 9 1 9 13c0 11 20 10 31 3z" fill="url(#bwg)"/><path d="M40 16C49 3 71 1 71 13c0 11-20 10-31 3z" fill="url(#bwg)"/>
-  <path d="M38 15C30 8 17 7 15 12M42 15c8-7 21-8 23-3" fill="none" stroke="#6a141e" stroke-opacity=".55" stroke-width="1.2"/>
-  <path d="M12 11c3-6 14-6 21-1M68 11c-3-6-14-6-21-1" fill="none" stroke="#f2a7ab" stroke-opacity=".45" stroke-width="1"/>
-  <rect x="35" y="10.5" width="10" height="11" rx="3" fill="#8e1f2a"/><rect x="36.5" y="12" width="7" height="3" rx="1.5" fill="#c8434e"/></svg>`;
+  <defs><linearGradient id="bwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8434e"/><stop offset=".6" stop-color="#a8283a"/><stop offset="1" stop-color="#86202c"/></linearGradient></defs>
+  <path d="M38.5 18.5L30 36l3.6-1 1.8 3.4L41 20z" fill="#9a2633"/><path d="M41.5 18.5L50 36l-3.6-1-1.8 3.4L39 20z" fill="#86202c"/>
+  <path d="M40 16C33 8 16 6 15 13.5c-.8 6.5 15 6 25 2.5z" fill="url(#bwg)"/><path d="M40 16C47 8 64 6 65 13.5c.8 6.5-15 6-25 2.5z" fill="url(#bwg)"/>
+  <path d="M38 15C31 10 21 9.5 18.5 13M42 15c7-5 17-5.5 19.5-2" fill="none" stroke="#6a141e" stroke-opacity=".35" stroke-width=".8"/>
+  <path d="M17.5 11.5c3-3.5 11-3.5 16-.5M62.5 11.5c-3-3.5-11-3.5-16-.5" fill="none" stroke="#f4c3c5" stroke-opacity=".5" stroke-width=".7"/>
+  <rect x="37" y="12.5" width="6" height="7.5" rx="2.2" fill="#9a2633"/><rect x="38" y="13.5" width="4" height="2" rx="1" fill="#c8434e"/></svg>`;
 pages.forEach((p, i) => { if (i < 2) return; const d = document.createElement("div"); d.className = "lantern-sep rv"; d.innerHTML = LANTERN; p.prepend(d) });
 
 const menu = $("#menu"), menuBtn = $("#menuBtn");
