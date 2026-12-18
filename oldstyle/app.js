@@ -48,7 +48,7 @@ pages.forEach((p, i) => {
   if (i === 0) return;
   const prev = pages[i - 1], next = pages[i + 1], nav = document.createElement("div"); nav.className = "pg-nav";
   nav.innerHTML = `<button type="button" class="prev" data-go="${prev.id}">${esc(prev.dataset.title)}</button>` +
-    (next ? `<button type="button" class="next" data-go="${next.id}">${esc(next.dataset.title)}</button>` : `<button type="button" class="next" data-go="bia">Về đầu thiệp</button>`);
+    (next ? `<button type="button" class="next" data-go="${next.id}">${esc(next.dataset.title)}</button>` : `<button type="button" class="next home" data-go="bia">Bìa thiệp</button>`);
   p.appendChild(nav);
 });
 const menu = $("#menu"), menuBtn = $("#menuBtn");
@@ -114,22 +114,20 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) bgm.p
 
 /* ===== Nhà trai / Nhà gái ===== */
 let SIDE = "trai";
-function renderMain(S) {
-  const e = S.events[S.main], ed = new Date(e.date + "T00:00:00");
-  $("#mainEvent").innerHTML = `<div class="ev-name">${esc(e.name)}</div>
+/* Một khung sự kiện: tên lễ, ngày lớn + thứ/tháng/giờ, âm lịch, địa điểm, 2 nút bấm to */
+const ICON_MAP = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+const ICON_CAL = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
+function evCard(e, S) {
+  const ed = new Date(e.date + "T00:00:00");
+  return `<div class="ev-name">${esc(e.name)}</div>
     <div class="ev-big"><div class="ev-day">${pad(ed.getDate())}</div><div class="ev-meta"><span>${WD[ed.getDay()]}</span><span>Tháng ${pad(ed.getMonth() + 1)} · ${ed.getFullYear()}</span><b>${esc(e.time)}</b></div></div>
     <div class="ev-lunar">${lunarText(ed)}</div>
     <div class="ev-place"><b>${esc(S.place)}</b>${esc(C[S.addrKey])}</div>
-    <div class="links"><a target="_blank" rel="noopener" href="${esc(mapUrl(S.addrKey))}">Xem đường đi →</a><a target="_blank" rel="noopener" href="${esc(gcal(e, S))}">Lưu vào lịch</a></div>`;
+    <div class="links"><a class="go" target="_blank" rel="noopener" href="${esc(mapUrl(S.addrKey))}">${ICON_MAP}Chỉ đường</a><a target="_blank" rel="noopener" href="${esc(gcal(e, S))}">${ICON_CAL}Lưu vào lịch</a></div>`;
 }
+function renderMain(S) { $("#mainEvent").innerHTML = evCard(S.events[S.main], S) }
 /* Trang tiệc: tiệc thân mật (các sự kiện không phải lễ chính) */
-function renderParty(S) {
-  const e = S.events.find((x, i) => i !== S.main) || S.events[S.main], ed = new Date(e.date + "T00:00:00");
-  $("#partyEvent").innerHTML = `<div class="party-name">${esc(e.name)}</div>
-    <div class="party"><div class="when"><small>${WD[ed.getDay()]}</small><b>${pad(ed.getDate())}.${pad(ed.getMonth() + 1)}.${ed.getFullYear()}</b><i>${lunarText(ed)}</i></div><div class="time">${esc(e.time)}</div></div>
-    <div class="ev-place"><b>${esc(S.place)}</b>${esc(C[S.addrKey])}</div>
-    <div class="links"><a target="_blank" rel="noopener" href="${esc(mapUrl(S.addrKey))}">Xem đường đi →</a><a target="_blank" rel="noopener" href="${esc(gcal(e, S))}">Lưu vào lịch</a></div>`;
-}
+function renderParty(S) { $("#partyEvent").innerHTML = evCard(S.events.find((x, i) => i !== S.main) || S.events[S.main], S) }
 function renderTimeline(S) {
   const evs = [...S.events].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   let html = "", lastDate = "";
