@@ -201,23 +201,12 @@ function hintFlip() {
       setTimeout(() => T && run(k => ({ x: B.x + (A.x - B.x) * k, y: B.y + (A.y - B.y) * k }), 550, easeIO, () => finish(false)), 250)) }, 450);
 }
 
-/* Cánh hoa giấy rơi nhẹ (đỏ đô + kem) */
-function petals() {
-  if (reduceMotion) return;
-  const n = innerWidth < 500 ? 8 : 11, cs = ["#8e2a36", "#7a1f2b", "#e9dcc4", "#d9c6a4"];
-  $("#petals").innerHTML = Array.from({ length: n }, (_, i) => {
-    const r = Math.random;
-    return `<i style="left:${(r() * 94).toFixed(1)}%;--s:${(8 + r() * 7).toFixed(1)}px;--t:${(13 + r() * 9).toFixed(1)}s;--d:${(-r() * 18).toFixed(1)}s;--x:${((r() - .5) * 110).toFixed(0)}px;--c:${cs[i % cs.length]}"></i>`;
-  }).join("");
-}
-
 /* ===== Mở thiệp ===== */
 let opened = false;
 function startOpen() {
   if (opened) return; opened = true;
   playMusic();
   document.body.classList.remove("locked");
-  setTimeout(petals, reduceMotion ? 0 : 900);
   /* đợi tờ bìa lật xong mới nhắc cách lật */
   const guideWhenIdle = () => busy ? setTimeout(guideWhenIdle, 120) : (showTip(), hintFlip());
   setTimeout(guideWhenIdle, reduceMotion ? 300 : 1000);

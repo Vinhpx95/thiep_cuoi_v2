@@ -231,10 +231,6 @@ textarea{resize:vertical}
 .menu li button[aria-current=true]{color:var(--red);font-weight:600}
 .menu li button[aria-current=true]::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--red)}
 
-/* ===== Cánh hoa giấy rơi ===== */
-#petals{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden;max-width:var(--w);margin:0 auto}
-#petals i{position:absolute;top:-30px;width:var(--s);height:calc(var(--s)*.8);background:var(--c,#8e2a36);border-radius:80% 0 80% 0;opacity:.0;animation:fall var(--t) linear var(--d) infinite;box-shadow:inset -1px -1px 0 rgba(0,0,0,.12)}
-@keyframes fall{0%{transform:translate(0,-5vh) rotate(0);opacity:0}8%{opacity:.75}90%{opacity:.6}100%{transform:translate(var(--x),105vh) rotate(540deg);opacity:0}}
 
 /* ===== Hộp quà ===== */
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(50,12,18,.55);display:grid;place-items:center;padding:20px;animation:fadeIn .3s}
@@ -278,7 +274,6 @@ textarea{resize:vertical}
   .sheet,.sheet-card{animation:none}
   .art.rv img,.in .art.rv img{transform:none;transition:none}
   .btn-open,.music.playing{animation:none}
-  #petals{display:none}
 }
 .title,.lead,.guest-title{text-wrap:balance}
 @media (max-width:380px){#mainEvent,#partyEvent{padding:20px 12px 16px}.links{gap:8px}.links a{font-size:16.5px;gap:6px;padding:8px 6px;white-space:nowrap}.links svg{width:17px;height:17px}}
