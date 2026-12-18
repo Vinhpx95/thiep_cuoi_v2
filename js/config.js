@@ -41,9 +41,7 @@ window.CONFIG = {
   groomBank: "Ngân hàng …", groomAccName: "PHAM XUAN VINH",   groomAccNo: "…",
   bridePhone: "…", groomPhone: "…",
 
-  /* ===== Riêng cho mẫu "giấy xếp nổi" (newstyle) ===== */
-  /* Ảnh: đặt file vào assets/images rồi ghi tên file ở đây. Để trống "" thì thiệp hiện khung ảnh mẫu. */
-  savePhoto: "",                     // ảnh lớn trang "Save the date", ví dụ "assets/images/hero.jpg"
-  album: [],                         // ví dụ ["assets/images/album-01.jpg", "assets/images/album-02.jpg"]
-  groomQR: "", brideQR: ""           // ảnh mã QR ngân hàng, ví dụ "assets/images/qr-chu-re.jpg"
+  /* Ảnh mã QR ngân hàng: đặt file vào assets/images rồi ghi đường dẫn, ví dụ "assets/images/qr-chu-re.jpg".
+     Để trống "" thì hộp mừng cưới hiện khung "Mã QR đang cập nhật". */
+  groomQR: "", brideQR: ""
 };

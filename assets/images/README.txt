@@ -1,3 +1,3 @@
-Đặt ảnh cưới và mã QR vào thư mục này (ví dụ: hero.jpg, album-01.jpg, qr-chu-re.jpg ...),
-rồi ghi tên file trong js/config.js (savePhoto, album, groomQR, brideQR).
-og-cover.jpg (1200x630) dùng làm ảnh xem trước khi chia sẻ link qua Zalo/Facebook.
+Đặt ảnh mã QR ngân hàng vào thư mục này (ví dụ: qr-chu-re.jpg, qr-co-dau.jpg),
+rồi ghi đường dẫn trong js/config.js (groomQR, brideQR).
+Ảnh minh hoạ của thiệp nằm trong oldstyle/img/.
