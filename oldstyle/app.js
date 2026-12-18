@@ -46,9 +46,10 @@ $("#menuList").innerHTML = pages.map(p => `<li><button type="button" data-go="${
 pages.forEach((p, i) => {
   if (i === 0) return;
   const prev = pages[i - 1], next = pages[i + 1], nav = document.createElement("div"); nav.className = "pg-nav";
-  nav.innerHTML = `<button type="button" class="prev" data-go="${prev.id}">${esc(prev.dataset.title)}</button>` +
+  const t = x => `<span class="t">${esc(x)}</span>`;
+  nav.innerHTML = `<button type="button" class="prev" data-go="${prev.id}">${t(prev.dataset.title)}</button>` +
     `<span class="pg-no">${i}<small>/${pages.length - 1}</small></span>` +
-    (next ? `<button type="button" class="next" data-go="${next.id}">${esc(next.dataset.title)}</button>` : `<button type="button" class="next home" data-go="bia">Bìa thiệp</button>`);
+    (next ? `<button type="button" class="next" data-go="${next.id}">${t(next.dataset.title)}</button>` : `<button type="button" class="next home" data-go="bia">${t("Bìa thiệp")}</button>`);
   p.appendChild(nav);
 });
 const menu = $("#menu"), menuBtn = $("#menuBtn");
