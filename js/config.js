@@ -50,5 +50,5 @@ window.CONFIG = {
   /* Ghi lời chúc và xác nhận tham dự vào Google Sheet "Thông tin cưới".
      Dán URL ứng dụng web của Apps Script (cách cài: tools/google-sheet.gs).
      Để trống "" thì thiệp soạn sẵn tin nhắn để khách sao chép gửi qua Zalo như cũ. */
-  sheetUrl: ""
+  sheetUrl: "https://script.google.com/macros/s/AKfycbyvsx7yfDAvnBXIhJrMlpM72VVC-QORjlvYWEz7g1ae2OQKk2-FO-or6Moo_g5IEFKK/exec"
 };
