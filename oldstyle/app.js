@@ -1,5 +1,5 @@
 /* Thiệp cưới · mẫu "giấy cắt cổ điển" (oldstyle) — hiệu ứng & chức năng.
-   Thông tin thiệp lấy từ ../js/config.js (dùng chung với thiệp chibi). */
+   Thông tin thiệp lấy từ js/config.js. */
 const C = window.CONFIG;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const pad = n => String(n).padStart(2, "0");
@@ -31,7 +31,7 @@ C.dateDots = `${pad(wed.getDate())} · ${pad(wed.getMonth() + 1)} · ${wed.getFu
 C.namesShort = `${C.groom} & ${C.bride}`;
 $$("[data-k]").forEach(el => { const v = C[el.dataset.k]; if (v != null) el.textContent = v; if (el.classList.contains("addr") && !filled(v)) el.hidden = true });
 
-/* Tên khách: thêm vào cuối link, ví dụ .../oldstyle/#Anh-Tuấn */
+/* Tên khách: thêm vào cuối link, ví dụ .../thiep_cuoi_v2/#Anh-Tuấn */
 try { const h = decodeURIComponent(location.hash.slice(1)).trim(); if (h) { const g = h.replace(/-/g, " "); $$("[data-guest]").forEach(el => el.textContent = g) } } catch (e) { }
 
 const mapUrl = k => C[k.replace("Addr", "Map")] || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C[k]);
@@ -208,8 +208,9 @@ $$("[data-gift]").forEach(b => b.onclick = () => {
   const S = C.sides[b.dataset.gift], g = S.gift, no = C[g.no], qr = C[b.dataset.gift === "trai" ? "groomQR" : "brideQR"];
   $("#gWho").textContent = b.dataset.gift === "trai" ? "Nhà trai" : "Nhà gái";
   $("#gTitle").textContent = g.title;
-  /* Ảnh QR trong config là đường dẫn tính từ thư mục gốc, nên thêm "../" */
-  $("#gQR").innerHTML = qr ? `<img src="../${esc(qr)}" alt="Mã QR chuyển khoản cho ${esc(g.who)}">` : `<div class="ph">Mã QR<br>${esc(g.who)}<br>đang cập nhật</div>`;
+  /* Ảnh QR trong config tính từ thư mục gốc của web (nơi có thư mục js/) */
+  const qrUrl = qr ? new URL("../" + qr, $("script[src*='config.js']").src).href : "";
+  $("#gQR").innerHTML = qr ? `<img src="${esc(qrUrl)}" alt="Mã QR chuyển khoản cho ${esc(g.who)}">` : `<div class="ph">Mã QR<br>${esc(g.who)}<br>đang cập nhật</div>`;
   $("#gBank").textContent = filled(C[g.bank]) ? C[g.bank] : "Thông tin đang cập nhật";
   $("#gName").textContent = C[g.name] || "";
   $("#gNo").textContent = filled(no) ? no : "";
