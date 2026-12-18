@@ -1,6 +1,6 @@
 # Thiệp cưới · Xuân Vinh & Thanh Hằng (mẫu giấy cắt cổ điển)
 
-Thiệp cưới online một trang theo phong cách giấy cắt: nền giấy kem, đỏ đô, chữ serif. Nhân vật là cô dâu mặc áo dài trắng, chú rể mặc áo dài đỏ và đội khăn đóng. Mở thiệp bằng nút "Mở thiệp" hoặc vuốt lên; nhạc sáo trúc bắt đầu phát, thiệp mở ra như một cuốn sách: bấm "Trang sau" ở đáy (hoặc vuốt ngang) để sang từng trang, trang chuyển bằng hiệu ứng mờ dần. Thiệp được làm cho điện thoại trước; trên máy tính, thiệp hiện thành một tấm ở giữa nền đỏ đô.
+Thiệp cưới online một trang theo phong cách giấy cắt: nền giấy kem, đỏ đô, chữ serif. Nhân vật là cô dâu mặc áo dài trắng, chú rể mặc áo dài đỏ và đội khăn đóng. Mở thiệp bằng nút "Mở thiệp" hoặc vuốt lên; nhạc sáo trúc bắt đầu phát, bìa mờ đi và cả thiệp hiện ra thành một trang cuộn dài; các khối ngăn cách bằng dải dây treo đèn lồng chữ Hỷ. Thiệp được làm cho điện thoại trước; trên máy tính, thiệp hiện thành một tấm ở giữa nền đỏ đô.
 
 ## Cấu trúc
 

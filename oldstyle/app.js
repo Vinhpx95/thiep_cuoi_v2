@@ -43,83 +43,77 @@ function gcal(e, S) { const f = x => x.toISOString().replace(/[-:]/g, "").replac
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${e.name} · ${C.namesShort}`) + "&dates=" + dates +
     "&location=" + encodeURIComponent(C[S.addrKey]) + "&details=" + encodeURIComponent("Thiệp cưới · " + C.namesShort + " · " + S.place) }
 
-/* ===== Trang, mục lục, điều hướng ===== */
-const pages = $$(".page");
+/* ===== Trang, mục lục, điều hướng =====
+   Bìa là một màn riêng; bấm "Mở thiệp" thì bìa mờ đi và hiện cả thiệp thành một trang cuộn dài */
+const pages = $$(".page"), cover = pages[0], book = $("#card");
 $("#menuList").innerHTML = pages.map(p => `<li><button type="button" data-go="${p.id}">${esc(p.dataset.title)}</button></li>`).join("");
-pages.forEach((p, i) => {
-  if (i === 0) return;
-  const prev = pages[i - 1], next = pages[i + 1], nav = document.createElement("div"); nav.className = "pg-nav";
-  const t = x => `<span class="t">${esc(x)}</span>`;
-  nav.innerHTML = `<button type="button" class="prev" data-go="${prev.id}">${t(prev.dataset.title)}</button>` +
-    `<span class="pg-no">${i}<small>/${pages.length - 1}</small></span>` +
-    (next ? `<button type="button" class="next" data-go="${next.id}">${t(next.dataset.title)}</button>` : `<button type="button" class="next home" data-go="bia">${t("Bìa thiệp")}</button>`);
-  p.appendChild(nav);
-});
+
+/* Dải trang trí ngăn cách các khối: dây kéo dài tới hai mép trang, giữa treo đèn lồng chữ Hỷ */
+const LANTERN = `<svg class="cord" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 12Q200 60 400 12" fill="none" stroke="#8e2a36" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <path d="M0 12Q200 60 400 12" fill="none" stroke="#d9b779" stroke-width="1" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/></svg>
+<svg class="lt" viewBox="0 0 58 112" aria-hidden="true">
+  <defs><radialGradient id="ltg" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#d4434c"/><stop offset=".65" stop-color="#a5262f"/><stop offset="1" stop-color="#7a1a24"/></radialGradient></defs>
+  <path d="M29 2V15" stroke="#8e2a36" stroke-width="1.6"/><circle cx="29" cy="2.5" r="2.6" fill="#c9a15b"/>
+  <rect x="18" y="14" width="22" height="7" rx="1.6" fill="#c9a15b"/>
+  <ellipse cx="29" cy="45.5" rx="26" ry="25" fill="url(#ltg)"/>
+  <g fill="none" stroke="#e9c98f" stroke-opacity=".45" stroke-width=".9"><ellipse cx="29" cy="45.5" rx="17" ry="25"/><ellipse cx="29" cy="45.5" rx="7.5" ry="25"/></g>
+  <text x="29" y="54" text-anchor="middle" class="lt-hy">囍</text>
+  <rect x="18" y="68" width="22" height="6.5" rx="1.6" fill="#c9a15b"/>
+  <path d="M29 74.5V81" stroke="#8e2a36" stroke-width="1.6"/><circle cx="29" cy="82" r="2.6" fill="#c9a15b"/>
+  <path d="M25.5 84h7l3.5 24h-14z" fill="#8e2a36"/><path d="M27 86l-1.6 21M29 86v21.5M31 86l1.6 21" stroke="#c2525b" stroke-width=".8"/></svg>`;
+pages.forEach((p, i) => { if (i < 2) return; const d = document.createElement("div"); d.className = "lantern-sep rv"; d.innerHTML = LANTERN; p.prepend(d) });
+
 const menu = $("#menu"), menuBtn = $("#menuBtn");
 const setMenu = on => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on) };
 menuBtn.onclick = () => setMenu(!menu.classList.contains("open"));
 menu.onclick = e => { if (!e.target.closest(".menu-in")) setMenu(false) };
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go) });
 
-/* Các khối trong một trang hiện lần lượt khi trang được mở ra */
-pages.forEach(p => { if (p.id === "bia") return; p.querySelectorAll(".rv").forEach((el, i) => el.style.setProperty("--d", (.25 + Math.min(i, 6) * .12).toFixed(2) + "s")) });
+/* Hiện dần từng khối khi lướt tới (các khối vào cùng lúc thì hiện so le) */
+requestAnimationFrame(() => cover.classList.add("in"));
+const io = new IntersectionObserver(es => { let k = 0;
+  es.forEach(e => { if (!e.isIntersecting) return; e.target.style.setProperty("--d", (Math.min(k++, 5) * .12).toFixed(2) + "s"); e.target.classList.add("in"); io.unobserve(e.target) }) },
+  { threshold: .12, rootMargin: "0px 0px -5% 0px" });
+pages.forEach(p => { if (p !== cover) p.querySelectorAll(".rv").forEach(el => io.observe(el)) });
+/* Mục lục đánh dấu khối đang xem */
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#menuList button").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === e.target.id))) }), { rootMargin: "-45% 0px -50% 0px" });
+pages.forEach(p => spy.observe(p));
 
-/* ===== Thiệp dạng sách: mỗi trang một tờ, chuyển trang bằng mờ dần (fade) =====
-   Trang dài vẫn cuộn dọc bên trong tờ. Chuyển trang bằng nút ở đáy, mục lục, vuốt ngang hoặc phím ← → */
-const book = $("#card"); book.classList.add("book"); document.documentElement.classList.add("book-mode");
-let cur = 0, busy = false;
-const FADE = reduceMotion ? 0 : 230;
-const pageIdx = id => pages.findIndex(p => p.id === id);
-function setCurrent(i) {
-  cur = i;
-  pages.forEach((p, j) => { const on = j === i; p.classList.toggle("cur", on); p.inert = !on; p.setAttribute("aria-hidden", String(!on)) });
-  $$("#menuList button").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === pages[i].id)));
-}
-function flipTo(i) {
-  if (busy || i < 0 || i >= pages.length || i === cur) return;
-  busy = true;
-  pages[cur].classList.remove("cur");          /* trang cũ mờ dần */
+/* ===== Mở thiệp / về bìa: mờ dần rồi hiện dần ===== */
+let opened = false, showing = false;   /* opened: đã mở lần đầu (bật nhạc); showing: đang xem nội dung */
+const FADE = reduceMotion ? 0 : 260;
+function swap(open, after) {
+  if (open === showing) { if (after) after(); return }
+  showing = open;
+  book.classList.add("fading");
   setTimeout(() => {
-    const to = pages[i]; to.scrollTop = 0; to.classList.add("in");
-    setCurrent(i);                              /* trang mới hiện dần */
-    to.focus({ preventScroll: true });
-    setTimeout(() => busy = false, FADE);
+    document.documentElement.classList.toggle("is-open", open);
+    document.body.classList.toggle("locked", !open);
+    scrollTo({ top: 0, behavior: "instant" });
+    if (after) after();
+    book.offsetWidth; book.classList.remove("fading");   /* ép trình duyệt vẽ trạng thái mờ trước rồi mới hiện dần */
   }, FADE);
 }
-const go = id => { setMenu(false); flipTo(pageIdx(id)) };
-pages.forEach(p => p.tabIndex = -1);
-setCurrent(0); requestAnimationFrame(() => pages[0].classList.add("in"));
-
-/* Vuốt ngang cũng chuyển trang (bỏ qua khi đang gõ chữ trong ô nhập) */
-(() => { let x0 = null, y0 = 0;
-  book.addEventListener("touchstart", e => { if (e.touches.length > 1 || e.target.closest("input,textarea,select")) { x0 = null; return } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true });
-  book.addEventListener("touchend", e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-    if (Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    if (dx < 0) cur === 0 ? openCard() : flipTo(cur + 1); else flipTo(cur - 1) }, { passive: true });
-  addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input,textarea,select") || !gs.hidden || menu.classList.contains("open")) return;
-    if (e.key === "ArrowRight") cur === 0 ? openCard() : flipTo(cur + 1); else if (e.key === "ArrowLeft") flipTo(cur - 1) }); })();
-
-/* ===== Mở thiệp ===== */
-let opened = false;
-function startOpen() {
-  if (opened) return; opened = true;
-  playMusic();
-  document.body.classList.remove("locked");
+function openCard(after) {
+  /* Lần đầu: bật nhạc; lần sau (khách quay lại bìa rồi mở lại): chỉ hiện lại nội dung */
+  if (!opened) { opened = true; playMusic() } else if (musicWanted && bgm.paused) playMusic();
+  swap(true, after);
 }
-function openCard() {
-  /* Lần đầu: bật nhạc; lần sau (khách quay lại bìa rồi mở lại): chỉ lật sang trang Lời mời */
-  if (opened) { if (musicWanted && bgm.paused) playMusic() } else startOpen();
-  flipTo(1);
+function go(id) {
+  setMenu(false);
+  if (id === "bia") return swap(false);
+  const el = document.getElementById(id); if (!el) return;
+  if (!showing) openCard(() => el.scrollIntoView({ behavior: "instant", block: "start" }));
+  else el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 }
-$("#openBtn").onclick = openCard;
+$("#openBtn").onclick = () => openCard();
 /* Ở bìa: vuốt lên, lăn chuột xuống hoặc phím mũi tên xuống cũng mở thiệp */
-(() => { const cv = pages[0]; let y0 = null;
-  const atEnd = () => cv.scrollTop + cv.clientHeight >= cv.scrollHeight - 4;
-  cv.addEventListener("touchstart", e => { y0 = atEnd() ? e.touches[0].clientY : null }, { passive: true });
-  cv.addEventListener("touchend", e => { if (cur === 0 && y0 != null && y0 - e.changedTouches[0].clientY > 50) openCard(); y0 = null }, { passive: true });
-  cv.addEventListener("wheel", e => { if (cur === 0 && e.deltaY > 20 && atEnd()) openCard() }, { passive: true });
-  addEventListener("keydown", e => { if (cur === 0 && ["ArrowDown", "PageDown"].includes(e.key)) { e.preventDefault(); openCard() } }); })();
+(() => { let y0 = null;
+  cover.addEventListener("touchstart", e => { y0 = e.touches[0].clientY }, { passive: true });
+  cover.addEventListener("touchend", e => { if (!showing && y0 != null && y0 - e.changedTouches[0].clientY > 50) openCard(); y0 = null }, { passive: true });
+  cover.addEventListener("wheel", e => { if (!showing && e.deltaY > 20) openCard() }, { passive: true });
+  addEventListener("keydown", e => { if (!showing && ["ArrowDown", "PageDown"].includes(e.key) && !menu.classList.contains("open")) { e.preventDefault(); openCard() } }); })();
 const reveal = el => setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }), 50);
 
 /* ===== Nhạc nền (chỉ phát được sau một lần chạm) ===== */
