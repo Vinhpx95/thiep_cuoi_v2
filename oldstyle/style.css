@@ -325,3 +325,10 @@ html.is-open .card>.cover{display:none}
 
 /* Mã QR to hơn cho dễ quét */
 .qr{width:min(230px,70vw);height:min(230px,70vw);padding:6px}
+
+/* Đã gửi về Google Sheet: chỉ còn lời cảm ơn (và nút "Sửa lại" của phần hồi đáp) */
+.sent .saved-msg{display:none}
+.sent.saved .saved-msg{display:block}
+.sent.saved>p:not(.saved-msg),.sent.saved .msgbox,.sent.saved .row>:not(#rsvpEdit){display:none !important}
+.sent.saved .row{margin-top:12px}
+.btn:disabled{opacity:.7;cursor:progress}

@@ -39,3 +39,7 @@ rồi vào http://localhost:5178.
 ## Đưa lên web
 
 GitHub Pages: **Settings → Pages**, nhánh `main`, thư mục `/ (root)`.
+
+## Lời chúc và xác nhận tham dự vào Google Sheet
+
+Lời chúc và hồi đáp của khách được ghi vào file Google Sheet "Thông tin cưới" (trang "Xác nhận tham dự" và "Lời chúc") qua một Apps Script. Cách cài nằm ở đầu file `tools/google-sheet.gs`; cài xong thì dán URL ứng dụng web vào `sheetUrl` trong `js/config.js`. Khi `sheetUrl` để trống hoặc gửi lỗi, thiệp soạn sẵn tin nhắn để khách sao chép gửi qua Zalo.

@@ -45,5 +45,10 @@ window.CONFIG = {
 
   /* Ảnh mã QR ngân hàng: đặt file vào assets/images rồi ghi đường dẫn, ví dụ "assets/images/qr-chu-re.jpg".
      Để trống "" thì hộp mừng cưới hiện khung "Mã QR đang cập nhật". */
-  groomQR: "oldstyle/img/qr-chu-re.png", brideQR: "oldstyle/img/qr-co-dau.png"
+  groomQR: "oldstyle/img/qr-chu-re.png", brideQR: "oldstyle/img/qr-co-dau.png",
+
+  /* Ghi lời chúc và xác nhận tham dự vào Google Sheet "Thông tin cưới".
+     Dán URL ứng dụng web của Apps Script (cách cài: tools/google-sheet.gs).
+     Để trống "" thì thiệp soạn sẵn tin nhắn để khách sao chép gửi qua Zalo như cũ. */
+  sheetUrl: ""
 };

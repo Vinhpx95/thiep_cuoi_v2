@@ -202,11 +202,32 @@ function toast(t, ms = 1900) { const el = $("#toast"); el.textContent = t; el.cl
 async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Đã sao chép ♡") } catch (e) { toast("Không sao chép được — quý khách chép tay giúp nhé") } }
 const setZalo = (a, phone) => { const u = zaloUrl(phone); a.hidden = !u; if (u) a.href = u };
 
+/* ===== Gửi về Google Sheet (nếu đã cài sheetUrl trong config) ===== */
+const guestOnLink = () => { const g = $("[data-guest]").textContent.trim(); return g === "Quý khách" ? "" : g };
+async function toSheet(data) {
+  const url = (C.sheetUrl || "").trim();
+  if (!url) return false;
+  try {
+    /* Apps Script không trả CORS: gửi kiểu no-cors, chỉ lỗi mạng mới coi là thất bại */
+    await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...data, guest: guestOnLink() }) });
+    return true;
+  } catch (_) { return false }
+}
+async function busy(btn, job) { const t = btn.textContent; btn.disabled = true; btn.textContent = "Đang gửi…"; try { return await job() } finally { btn.disabled = false; btn.textContent = t } }
+/* Gửi được thì chỉ hiện lời cảm ơn; không thì để khách sao chép gửi Zalo như cũ */
+function markSaved(box, ok, html) {
+  let p = box.querySelector(".saved-msg");
+  if (!p) { p = document.createElement("p"); p.className = "saved-msg"; box.prepend(p) }
+  p.innerHTML = html; box.classList.toggle("saved", ok);
+}
+
 /* ===== Lời chúc ===== */
 $("#wishOpen").onclick = () => { $("#wishOpen").hidden = true; $("#wishForm").hidden = false; $("#wName").value = $("#wName").value || $("#rName").value || ""; $("#wMsg").focus() };
-$("#wishForm").onsubmit = e => {
+$("#wishForm").onsubmit = async e => {
   e.preventDefault();
   const name = $("#wName").value.trim(), msg = $("#wMsg").value.trim();
+  const ok = await busy(e.submitter || $("#wishForm button"), () => toSheet({ type: "wish", name, side: C.sides[SIDE].who, message: msg }));
+  markSaved($("#wishSent"), ok, "<b>Cảm ơn quý khách!</b> Lời chúc đã được gửi tới cô dâu chú rể.");
   $("#wishText").textContent = msg; $("#wishFrom").textContent = "— " + name;
   $("#wishForm").hidden = true; $("#wishSent").hidden = false;
   const text = `💌 Lời chúc gửi ${C.namesShort}\n${msg}\n— ${name}`;
@@ -218,9 +239,12 @@ $("#wishForm").onsubmit = e => {
 /* ===== Xác nhận tham dự ===== */
 const attYes = () => $("input[name=att]:checked").value === "yes";
 $$("input[name=att]").forEach(r => r.onchange = () => $("#yesFields").hidden = !attYes());
-$("#rsvpForm").onsubmit = e => {
+$("#rsvpForm").onsubmit = async e => {
   e.preventDefault();
   const S = C.sides[SIDE], yes = attYes(), note = $("#rMsg").value.trim();
+  const ok = await busy(e.submitter || $("#rsvpForm .btn"), () => toSheet({ type: "rsvp", name: $("#rName").value.trim(), side: S.who,
+    attend: yes ? "Sẽ tham dự" : "Xin phép vắng", event: yes ? $("#rEvent").value : "", people: yes ? $("#rNum").value : "", note }));
+  markSaved($("#rsvpSent"), ok, `<b>Xin cảm ơn quý khách!</b> Hồi đáp đã được gửi tới gia đình ${esc(S.who)}.` + (yes ? " Hẹn gặp quý khách trong ngày vui!" : ""));
   const msg = `💌 Hồi đáp thiệp cưới (${S.who}) · ${C.namesShort}\nTên: ${$("#rName").value.trim()}\nTham dự: ${yes ? "Sẽ tham dự" : "Xin phép vắng"}` +
     (yes ? `\nDự tiệc: ${$("#rEvent").value}\nSố người: ${$("#rNum").value}` : "") + (note ? `\nLời nhắn: ${note}` : "");
   $("#rsvpBox").textContent = msg; $("#rsvpForm").hidden = true; $("#rsvpSent").hidden = false;
