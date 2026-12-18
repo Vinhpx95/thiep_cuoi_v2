@@ -23,7 +23,7 @@ function solar2lunar(dd, mm, yy) { const dn = jdFromDate(dd, mm, yy), k = INT((d
   if (a11 >= ms) { ly = yy; a11 = month11(yy - 1) } else { ly = yy + 1; b11 = month11(yy + 1) } const ld = dn - ms + 1, diff = INT((ms - a11) / 29); let lm = diff + 11, leap = 0;
   if (b11 - a11 > 365) { const lo = leapOff(a11); if (diff >= lo) { lm = diff + 10; if (diff == lo) leap = 1 } } if (lm > 12) lm -= 12; if (lm >= 11 && diff < 4) ly -= 1; return [ld, lm, ly, leap] }
 const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"], CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
-function lunarText(dt) { const [l, m, y, lp] = solar2lunar(dt.getDate(), dt.getMonth() + 1, dt.getFullYear()); return `Nhằm ngày ${pad(l)} tháng ${pad(m)}${lp ? " nhuận" : ""} năm ${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}` }
+function lunarText(dt) { const [l, m, y, lp] = solar2lunar(dt.getDate(), dt.getMonth() + 1, dt.getFullYear()); return `Tức ngày ${pad(l)} tháng ${pad(m)}${lp ? " nhuận" : ""} năm ${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}` }
 
 /* ===== Thông tin chung ===== */
 const wed = new Date(C.weddingISO);
@@ -201,6 +201,9 @@ applySide((() => { try { return new URLSearchParams(location.search).get("nha") 
 function toast(t, ms = 1900) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), ms) }
 async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Đã sao chép ♡") } catch (e) { toast("Không sao chép được — quý khách chép tay giúp nhé") } }
 const setZalo = (a, phone) => { const u = zaloUrl(phone); a.hidden = !u; if (u) a.href = u };
+/* Nút nhắn Zalo cô dâu / chú rể ở phần Xác nhận tham dự */
+$$("[data-zalo]").forEach(a => setZalo(a, C[a.dataset.zalo]));
+$("#zaloBox").hidden = !$$("[data-zalo]").some(a => !a.hidden);
 
 /* ===== Gửi về Google Sheet (nếu đã cài sheetUrl trong config) ===== */
 const guestOnLink = () => { const g = $("[data-guest]").textContent.trim(); return g === "Quý khách" ? "" : g };

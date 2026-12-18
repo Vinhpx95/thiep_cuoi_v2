@@ -41,7 +41,7 @@ window.CONFIG = {
 
   brideBank: "VPBank", brideAccName: "TA THI THANH HANG", brideAccNo: "0915257926",
   groomBank: "TPBank", groomAccName: "PHAM XUAN VINH",   groomAccNo: "01650977803",
-  bridePhone: "…", groomPhone: "…",
+  bridePhone: "0915257926", groomPhone: "0374914138",
 
   /* Ảnh mã QR ngân hàng: đặt file vào assets/images rồi ghi đường dẫn, ví dụ "assets/images/qr-chu-re.jpg".
      Để trống "" thì hộp mừng cưới hiện khung "Mã QR đang cập nhật". */

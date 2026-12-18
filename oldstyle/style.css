@@ -332,3 +332,7 @@ html.is-open .card>.cover{display:none}
 .sent.saved>p:not(.saved-msg),.sent.saved .msgbox,.sent.saved .row>:not(#rsvpEdit){display:none !important}
 .sent.saved .row{margin-top:12px}
 .btn:disabled{opacity:.7;cursor:progress}
+
+/* Nhắn Zalo cô dâu / chú rể */
+.contact{width:100%;margin:18px 0 6px;text-align:center}
+.contact p{font-family:var(--it);font-style:italic;font-size:18px;color:var(--mute);margin-bottom:-6px}
