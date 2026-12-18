@@ -307,3 +307,18 @@ html.is-open .card>.cover{display:none}
 .lantern-sep .lt-hy{font-family:var(--han);font-weight:600;font-size:23px;fill:#f6dfae}
 .lantern-sep.in .lt{animation:sway 5s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+
+/* "Sẽ tham dự / Xin phép vắng" thành một dòng hai ô bấm; ô đang chọn tô đỏ */
+.radios{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line2);border-radius:3px;overflow:hidden;background:#fffaf2}
+.radios label{justify-content:center;gap:8px;min-height:50px;padding:6px 8px;font-size:clamp(17px,4.9vw,20px);white-space:nowrap;transition:background .2s,color .2s}
+.radios label+label{border-left:1px solid var(--line2)}
+.radios input{width:18px;height:18px;flex:none}
+.radios input::after{width:9px;height:9px}
+.radios label:has(input:checked){background:var(--red);color:#f7eadb}
+.radios label:has(input:checked) input{border-color:#f7eadb}
+.radios label:has(input:checked) input::after{background:#f7eadb}
+.radios label:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.radios input:focus-visible{outline:none}
+/* Ô "Dự tiệc" rộng hơn để không cắt chữ */
+.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.two select{padding-left:11px;padding-right:6px}
