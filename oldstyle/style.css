@@ -298,11 +298,12 @@ html.is-open .card>.cover{display:none}
 @media (max-height:720px){.cover{--rest:406px}}
 @media (min-width:520px){.cover{--rest:522px;min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}}
 
-/* Dải đèn lồng chữ Hỷ ngăn cách các khối: dây tràn hai mép trang */
+/* Dải đèn lồng chữ Hỷ ngăn cách các khối: dải lụa đỏ viền vàng tràn hai mép trang, giữa thắt nơ */
 .lantern-sep{position:relative;align-self:stretch;width:auto;height:166px;margin:0 -26px 10px;pointer-events:none}
 .lantern-sep .cord{position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible}
 .lantern-sep .lt{position:absolute;left:50%;top:34px;width:66px;height:127px;margin-left:-33px;overflow:visible;transform-origin:50% 0;
   filter:drop-shadow(0 5px 5px rgba(92,21,32,.22))}
+.lantern-sep .bow{position:absolute;left:50%;top:17px;width:96px;height:60px;margin-left:-48px;filter:drop-shadow(0 2px 2px rgba(74,15,23,.28))}
 .lantern-sep .lt-hy{font-family:var(--han);font-weight:600;font-size:23px;fill:#f6dfae}
 .lantern-sep.in .lt{animation:sway 5s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
