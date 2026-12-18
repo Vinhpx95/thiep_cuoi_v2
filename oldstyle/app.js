@@ -43,15 +43,6 @@ function gcal(e, S) { const st = new Date(`${e.date}T${e.time}:00+07:00`), en = 
 /* ===== Trang, mục lục, điều hướng ===== */
 const pages = $$(".page");
 $("#menuList").innerHTML = pages.map(p => `<li><button type="button" data-go="${p.id}">${esc(p.dataset.title)}</button></li>`).join("");
-pages.forEach((p, i) => {
-  if (i === 0) return;
-  const prev = pages[i - 1], next = pages[i + 1], nav = document.createElement("div"); nav.className = "pg-nav";
-  const t = x => `<span class="t">${esc(x)}</span>`;
-  nav.innerHTML = `<button type="button" class="prev" data-go="${prev.id}">${t(prev.dataset.title)}</button>` +
-    `<span class="pg-no">${i}<small>/${pages.length - 1}</small></span>` +
-    (next ? `<button type="button" class="next" data-go="${next.id}">${t(next.dataset.title)}</button>` : `<button type="button" class="next home" data-go="bia">${t("Bìa thiệp")}</button>`);
-  p.appendChild(nav);
-});
 const menu = $("#menu"), menuBtn = $("#menuBtn");
 const setMenu = on => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on) };
 menuBtn.onclick = () => setMenu(!menu.classList.contains("open"));
@@ -189,11 +180,29 @@ setCurrent(0); requestAnimationFrame(() => pages[0].classList.add("in"));
   /* bỏ qua cú bấm sinh ra ngay sau khi vừa kéo lật */
   book.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false } }, true);
   addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input,textarea,select") || !gs.hidden || menu.classList.contains("open")) return;
+    if (e.target.closest && e.target.closest("input,textarea,select") || !gs.hidden || menu.classList.contains("open") || $(".guide")) return;
     if (e.key === "ArrowRight") cur === 0 ? openCard() : flipTo(cur + 1); else if (e.key === "ArrowLeft") flipTo(cur - 1) });
 })();
 
-/* Lần đầu mở thiệp: góc tờ Lời mời tự cuộn lên một chút rồi hạ xuống, để khách biết là kéo lật được */
+/* Lần đầu mở thiệp: hộp hướng dẫn vuốt để lật trang (mỗi máy chỉ hiện một lần) */
+function showGuide(after) {
+  let seen = false; try { seen = localStorage.getItem("thiep-guide") === "1" } catch (e) { }
+  if (seen) { after(); return }
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const g = document.createElement("div");
+  g.className = "guide"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "guideT");
+  g.innerHTML = `<div class="guide-card">
+    <div class="guide-anim" aria-hidden="true"><span class="g-page"></span><span class="g-curl"></span><span class="g-dot"></span></div>
+    <h3 id="guideT">Lật thiệp như lật sách</h3>
+    <p>${fine ? "Kéo mép giấy sang trái (hoặc bấm phím →) để xem trang sau, kéo sang phải để quay lại." : "Vuốt sang trái để xem trang sau,<br>vuốt sang phải để quay lại."}</p>
+    <button class="btn" type="button">Đã hiểu</button></div>`;
+  document.body.appendChild(g); g.querySelector("button").focus();
+  const close = () => { if (!g.isConnected) return; g.remove(); try { localStorage.setItem("thiep-guide", "1") } catch (e) { }
+    pages[cur].focus({ preventScroll: true }); after() };
+  g.addEventListener("click", close);
+  g.addEventListener("keydown", e => { if (e.key === "Escape") close() });
+}
+/* Sau hướng dẫn: góc tờ Lời mời tự cuộn lên một chút rồi hạ xuống, cho khách thấy tờ giấy kéo lật được */
 let hinted = false;
 function hintFlip() {
   if (hinted || reduceMotion) return; hinted = true;
@@ -201,8 +210,7 @@ function hintFlip() {
     busy = true; begin(2, book.clientHeight, false);
     const { W, H } = T, A = { x: W, y: H }, B = { x: W * .66, y: H * .84 };
     run(k => ({ x: A.x + (B.x - A.x) * k, y: A.y + (B.y - A.y) * k }), 650, easeOut, () =>
-      setTimeout(() => T && run(k => ({ x: B.x + (A.x - B.x) * k, y: B.y + (A.y - B.y) * k }), 550, easeIO, () => finish(false)), 250));
-    toast("Kéo mép giấy sang trái để lật trang", 2800) }, 2400);
+      setTimeout(() => T && run(k => ({ x: B.x + (A.x - B.x) * k, y: B.y + (A.y - B.y) * k }), 550, easeIO, () => finish(false)), 250)) }, 450);
 }
 
 /* Cánh hoa giấy rơi nhẹ (đỏ đô + kem) */
@@ -222,7 +230,9 @@ function startOpen() {
   playMusic();
   document.body.classList.remove("locked");
   setTimeout(petals, reduceMotion ? 0 : 900);
-  hintFlip();
+  /* đợi tờ bìa lật xong mới hiện hướng dẫn */
+  const guideWhenIdle = () => busy ? setTimeout(guideWhenIdle, 120) : showGuide(hintFlip);
+  setTimeout(guideWhenIdle, reduceMotion ? 300 : 1000);
 }
 function openCard() {
   /* Lần đầu: bật nhạc, rắc hoa; lần sau (khách quay lại bìa rồi mở lại): chỉ lật sang trang Lời mời */
