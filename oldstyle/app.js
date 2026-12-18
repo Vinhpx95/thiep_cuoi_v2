@@ -46,6 +46,15 @@ function gcal(e, S) { const f = x => x.toISOString().replace(/[-:]/g, "").replac
 /* ===== Trang, mục lục, điều hướng ===== */
 const pages = $$(".page");
 $("#menuList").innerHTML = pages.map(p => `<li><button type="button" data-go="${p.id}">${esc(p.dataset.title)}</button></li>`).join("");
+pages.forEach((p, i) => {
+  if (i === 0) return;
+  const prev = pages[i - 1], next = pages[i + 1], nav = document.createElement("div"); nav.className = "pg-nav";
+  const t = x => `<span class="t">${esc(x)}</span>`;
+  nav.innerHTML = `<button type="button" class="prev" data-go="${prev.id}">${t(prev.dataset.title)}</button>` +
+    `<span class="pg-no">${i}<small>/${pages.length - 1}</small></span>` +
+    (next ? `<button type="button" class="next" data-go="${next.id}">${t(next.dataset.title)}</button>` : `<button type="button" class="next home" data-go="bia">${t("Bìa thiệp")}</button>`);
+  p.appendChild(nav);
+});
 const menu = $("#menu"), menuBtn = $("#menuBtn");
 const setMenu = on => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on) };
 menuBtn.onclick = () => setMenu(!menu.classList.contains("open"));
@@ -55,154 +64,41 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-go]"
 /* Các khối trong một trang hiện lần lượt khi trang được mở ra */
 pages.forEach(p => { if (p.id === "bia") return; p.querySelectorAll(".rv").forEach((el, i) => el.style.setProperty("--d", (.25 + Math.min(i, 6) * .12).toFixed(2) + "s")) });
 
-/* ===== Thiệp dạng sách: lật trang theo ngón tay như sách điện tử =====
-   Kéo mép giấy tới đâu, góc giấy cuộn mở tới đó: nếp gấp chéo, mặt sau tờ giấy và bóng đổ lên trang dưới.
-   Buông tay: kéo đủ xa (hoặc vuốt nhanh) thì lật hẳn, chưa đủ thì tờ giấy hạ về.
-   Trang dài vẫn cuộn dọc bên trong tờ. Lật bằng kéo ngang, nút cuối trang, mục lục hoặc phím ← → */
+/* ===== Thiệp dạng sách: mỗi trang một tờ, chuyển trang bằng mờ dần (fade) =====
+   Trang dài vẫn cuộn dọc bên trong tờ. Chuyển trang bằng nút ở đáy, mục lục, vuốt ngang hoặc phím ← → */
 const book = $("#card"); book.classList.add("book"); document.documentElement.classList.add("book-mode");
-const mk = c => { const d = document.createElement("div"); d.className = c; d.setAttribute("aria-hidden", "true"); book.appendChild(d); return d };
-const fold = mk("flip-fold"), flap = mk("flip-flap");
-const NONE = "polygon(0 0,0 0,0 0)";
-let cur = 0, busy = false, T = null, anim = false;
+let cur = 0, busy = false;
+const FADE = reduceMotion ? 0 : 230;
 const pageIdx = id => pages.findIndex(p => p.id === id);
 function setCurrent(i) {
   cur = i;
   pages.forEach((p, j) => { const on = j === i; p.classList.toggle("cur", on); p.inert = !on; p.setAttribute("aria-hidden", String(!on)) });
   $$("#menuList button").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === pages[i].id)));
 }
-
-/* ---- Hình học: góc giấy C được kéo tới điểm F, nếp gấp là trung trực của CF ---- */
-const poly = ps => ps.length < 3 ? NONE : "polygon(" + ps.map(q => q.x.toFixed(1) + "px " + q.y.toFixed(1) + "px").join(",") + ")";
-function half(R, M, n, sign) { /* phần của hình chữ nhật R nằm về một phía nếp gấp */
-  const out = [], d = q => sign * ((q.x - M.x) * n.x + (q.y - M.y) * n.y);
-  R.forEach((a, k) => { const b = R[(k + 1) % R.length], da = d(a), db = d(b);
-    if (da >= 0) out.push(a);
-    if ((da >= 0) !== (db >= 0)) { const t = da / (da - db); out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }) } });
-  return out;
-}
-function grad(dir, M, W, H, stops) { /* dải màu vuông góc với nếp gấp, mốc 0 nằm đúng nếp gấp */
-  const ang = Math.atan2(dir.x, -dir.y), L = Math.abs(W * Math.sin(ang)) + Math.abs(H * Math.cos(ang));
-  const base = (M.x - (W / 2 - dir.x * L / 2)) * dir.x + (M.y - (H / 2 - dir.y * L / 2)) * dir.y;
-  return `linear-gradient(${ang.toFixed(4)}rad,${stops.map(([o, c]) => `${c} ${(base + o).toFixed(1)}px`).join(",")})`;
-}
-function drawFold(F) {
-  const { leaf, W, H, cy } = T, C = { x: W, y: cy };
-  /* góc giấy không được rời gáy sách quá chiều rộng / đường chéo của tờ */
-  [[{ x: 0, y: cy }, W], [{ x: 0, y: H - cy }, Math.hypot(W, H)]].forEach(([S, R]) => {
-    const dx = F.x - S.x, dy = F.y - S.y, d = Math.hypot(dx, dy); if (d > R) F = { x: S.x + dx * R / d, y: S.y + dy * R / d } });
-  T.F = F;
-  const dx = C.x - F.x, dy = C.y - F.y, len = Math.hypot(dx, dy);
-  if (len < .5) { leaf.style.clipPath = ""; fold.style.clipPath = flap.style.clipPath = NONE; return }
-  const n = { x: dx / len, y: dy / len }, M = { x: (C.x + F.x) / 2, y: (C.y + F.y) / 2 };
-  const R = [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
-  const keep = half(R, M, n, -1), cut = half(R, M, n, 1);
-  const refl = q => { const k = 2 * ((q.x - M.x) * n.x + (q.y - M.y) * n.y); return { x: q.x - k * n.x, y: q.y - k * n.y } };
-  leaf.style.clipPath = poly(keep);          /* phần tờ giấy còn nằm phẳng */
-  fold.style.clipPath = poly(cut);           /* trang dưới lộ ra, có bóng của nếp gấp */
-  flap.style.clipPath = poly(cut.map(refl)); /* mặt sau tờ giấy, gập ngược lên */
-  const s = Math.min(1, len / 90), w = Math.max(1, len / 2);
-  fold.style.background = grad(n, M, W, H, [[0, `rgba(50,12,18,${(.45 * s).toFixed(3)})`], [16, `rgba(50,12,18,${(.2 * s).toFixed(3)})`], [80, "rgba(50,12,18,0)"]]);
-  flap.style.background = grad({ x: -n.x, y: -n.y }, M, W, H, [[0, "#cdb895"], [Math.min(12, w * .2), "#e9dcc4"], [w * .45, "#fbf6ec"], [w * .85, "#f4ebdb"], [w, "#e4d4b8"]]);
-}
-function begin(i, cy, show = true) {
-  const fwd = i > cur, from = pages[cur], to = pages[i];
-  if (show) { to.scrollTop = 0; to.classList.add("in") }
-  const leaf = fwd ? from : to, under = fwd ? to : from;
-  from.classList.remove("cur"); leaf.classList.add("leaf"); under.classList.add("under");
-  T = { i, fwd, leaf, under, cy, W: book.clientWidth, H: book.clientHeight };
-  if (show && $("#toast").classList.contains("tip")) $("#toast").classList.remove("show");
-  book.classList.add("turning");
-  drawFold(fwd ? { x: T.W, y: cy } : { x: -T.W, y: cy });
-}
-function finish(done) {
-  const { leaf, under, i } = T;
-  leaf.classList.remove("leaf"); under.classList.remove("under"); leaf.style.clipPath = "";
-  fold.style.clipPath = flap.style.clipPath = NONE; book.classList.remove("turning");
-  T = null; busy = false;
-  if (done) { setCurrent(i); pages[i].focus({ preventScroll: true }) } else setCurrent(cur);
-}
-const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, easeOut = t => 1 - Math.pow(1 - t, 3);
-function run(path, ms, ef, cb) {
-  const t0 = performance.now(); anim = true;
-  const step = now => { if (!T) { anim = false; return } const k = Math.min(1, (now - t0) / ms); drawFold(path(ef(k))); if (k < 1) requestAnimationFrame(step); else { anim = false; cb() } };
-  requestAnimationFrame(step);
-}
-/* Lật bằng nút / mục lục / phím: góc dưới cuộn lên theo đường cong rồi sang trái */
 function flipTo(i) {
   if (busy || i < 0 || i >= pages.length || i === cur) return;
-  if (reduceMotion) { pages[i].scrollTop = 0; pages[i].classList.add("in"); setCurrent(i); return }
-  busy = true; begin(i, book.clientHeight);
-  const { W, H, fwd } = T, a = fwd ? W : -W;
-  run(e => ({ x: a - 2 * a * e, y: H - H * .2 * Math.sin(Math.PI * e) }), 950, easeIO, () => finish(true));
+  busy = true;
+  pages[cur].classList.remove("cur");          /* trang cũ mờ dần */
+  setTimeout(() => {
+    const to = pages[i]; to.scrollTop = 0; to.classList.add("in");
+    setCurrent(i);                              /* trang mới hiện dần */
+    to.focus({ preventScroll: true });
+    setTimeout(() => busy = false, FADE);
+  }, FADE);
 }
 const go = id => { setMenu(false); flipTo(pageIdx(id)) };
 pages.forEach(p => p.tabIndex = -1);
 setCurrent(0); requestAnimationFrame(() => pages[0].classList.add("in"));
 
-/* ---- Kéo bằng ngón tay (hoặc chuột) ---- */
-(() => {
-  let st = null, dragged = false;
-  book.addEventListener("pointerdown", () => { dragged = false;
-    /* tờ giấy đang dở mà không còn ngón tay nào giữ (mất sự kiện nhấc tay): hạ tờ giấy về */
-    if (T && !anim && !st) { const F0 = { ...T.F }, to = T.fwd ? T.W : -T.W, cy = T.cy; run(k => ({ x: F0.x + (to - F0.x) * k, y: F0.y + (cy - F0.y) * k }), 300, easeOut, () => finish(false)) } }, true);
-  book.addEventListener("pointerdown", e => {
-    if (busy || !e.isPrimary || (e.pointerType === "mouse" && e.button) || e.target.closest("input,textarea,select")) return;
-    st = { x0: e.clientX, y0: e.clientY, id: e.pointerId, mode: "wait", mouse: e.pointerType === "mouse", hist: [] };
-  });
-  book.addEventListener("selectstart", e => { if (st && st.mouse) e.preventDefault() });
-  book.addEventListener("pointermove", e => {
-    if (!st || e.pointerId !== st.id) return;
-    const dx = e.clientX - st.x0, dy = e.clientY - st.y0;
-    if (st.mode === "wait") {
-      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { st = null; return }
-      if (Math.abs(dx) < 10 || Math.abs(dx) < 1.2 * Math.abs(dy)) return;
-      const i = cur + (dx < 0 ? 1 : -1);
-      if (busy || i < 0 || i >= pages.length) { st = null; return }
-      const r = book.getBoundingClientRect();
-      busy = true; begin(i, st.y0 - r.top > r.height * .4 ? r.height : 0);
-      st.mode = "drag"; dragged = true; st.x0 = e.clientX; st.y0 = e.clientY;
-      try { book.setPointerCapture(e.pointerId) } catch (_) { }
-    }
-    if (st.mode !== "drag" || !T) return;
-    const base = T.fwd ? T.W : -T.W;
-    drawFold({ x: base + 2 * (e.clientX - st.x0), y: T.cy + (e.clientY - st.y0) });
-    st.hist.push([e.clientX, e.timeStamp]); if (st.hist.length > 5) st.hist.shift();
-  });
-  const up = e => {
-    if (!st || e.pointerId !== st.id) return;
-    const s = st; st = null;
-    if (s.mode !== "drag" || !T) return;
-    const { W, cy, fwd, F, i } = T, h = s.hist;
-    const v = h.length > 1 ? (h[h.length - 1][0] - h[0][0]) / Math.max(1, h[h.length - 1][1] - h[0][1]) : 0;
-    const prog = fwd ? (W - F.x) / (2 * W) : (F.x + W) / (2 * W), flick = fwd ? -v : v;
-    const ok = e.type !== "pointercancel" && (prog > .3 || (flick > .35 && prog > .03));
-    if (ok && i > 0 && !opened) startOpen(); /* lật từ bìa: bật nhạc ngay trong lúc chạm */
-    const to = (ok === fwd) ? -W : W, F0 = { ...F };
-    run(k => ({ x: F0.x + (to - F0.x) * k, y: F0.y + (cy - F0.y) * k }), 240 + 460 * Math.abs(to - F0.x) / (2 * W), easeOut, () => finish(ok));
-  };
-  book.addEventListener("pointerup", up); book.addEventListener("pointercancel", up);
-  /* bỏ qua cú bấm sinh ra ngay sau khi vừa kéo lật */
-  book.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false } }, true);
+/* Vuốt ngang cũng chuyển trang (bỏ qua khi đang gõ chữ trong ô nhập) */
+(() => { let x0 = null, y0 = 0;
+  book.addEventListener("touchstart", e => { if (e.touches.length > 1 || e.target.closest("input,textarea,select")) { x0 = null; return } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true });
+  book.addEventListener("touchend", e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    if (dx < 0) cur === 0 ? openCard() : flipTo(cur + 1); else flipTo(cur - 1) }, { passive: true });
   addEventListener("keydown", e => {
     if (e.target.closest && e.target.closest("input,textarea,select") || !gs.hidden || menu.classList.contains("open")) return;
-    if (e.key === "ArrowRight") cur === 0 ? openCard() : flipTo(cur + 1); else if (e.key === "ArrowLeft") flipTo(cur - 1) });
-})();
-
-/* Mở thiệp xong: một dòng nhắc nhỏ ở đáy màn hình, tự ẩn */
-function showTip() {
-  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
-  toast(fine ? "Kéo mép giấy hoặc bấm phím → để lật trang" : "Vuốt sang trái để lật trang", 4200, true);
-}
-/* Cùng lúc: góc tờ Lời mời tự cuộn lên một chút rồi hạ xuống, cho khách thấy tờ giấy kéo lật được */
-let hinted = false;
-function hintFlip() {
-  if (hinted || reduceMotion) return; hinted = true;
-  setTimeout(() => { if (busy || cur !== 1) return;
-    busy = true; begin(2, book.clientHeight, false);
-    const { W, H } = T, A = { x: W, y: H }, B = { x: W * .66, y: H * .84 };
-    run(k => ({ x: A.x + (B.x - A.x) * k, y: A.y + (B.y - A.y) * k }), 650, easeOut, () =>
-      setTimeout(() => T && run(k => ({ x: B.x + (A.x - B.x) * k, y: B.y + (A.y - B.y) * k }), 550, easeIO, () => finish(false)), 250)) }, 450);
-}
+    if (e.key === "ArrowRight") cur === 0 ? openCard() : flipTo(cur + 1); else if (e.key === "ArrowLeft") flipTo(cur - 1) }); })();
 
 /* ===== Mở thiệp ===== */
 let opened = false;
@@ -210,12 +106,9 @@ function startOpen() {
   if (opened) return; opened = true;
   playMusic();
   document.body.classList.remove("locked");
-  /* đợi tờ bìa lật xong mới nhắc cách lật */
-  const guideWhenIdle = () => busy ? setTimeout(guideWhenIdle, 120) : (showTip(), hintFlip());
-  setTimeout(guideWhenIdle, reduceMotion ? 300 : 1000);
 }
 function openCard() {
-  /* Lần đầu: bật nhạc, rắc hoa; lần sau (khách quay lại bìa rồi mở lại): chỉ lật sang trang Lời mời */
+  /* Lần đầu: bật nhạc; lần sau (khách quay lại bìa rồi mở lại): chỉ lật sang trang Lời mời */
   if (opened) { if (musicWanted && bgm.paused) playMusic() } else startOpen();
   flipTo(1);
 }
@@ -302,7 +195,7 @@ $$(".tabs button").forEach(b => b.onclick = () => { if (b.dataset.side !== SIDE)
 applySide((() => { try { return new URLSearchParams(location.search).get("nha") === "gai" ? "gai" : "trai" } catch (e) { return "trai" } })());
 
 /* ===== Sao chép + thông báo ===== */
-function toast(t, ms = 1900, tip = false) { const el = $("#toast"); el.textContent = t; el.classList.toggle("tip", tip); el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), ms) }
+function toast(t, ms = 1900) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), ms) }
 async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Đã sao chép ♡") } catch (e) { toast("Không sao chép được — quý khách chép tay giúp nhé") } }
 const setZalo = (a, phone) => { const u = zaloUrl(phone); a.hidden = !u; if (u) a.href = u };
 
