@@ -42,12 +42,12 @@ function gcal(e, S) { const st = new Date(`${e.date}T${e.time}:00+07:00`), en = 
 
 /* ===== Trang, mục lục, điều hướng ===== */
 const pages = $$(".page");
-const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }) };
 $("#menuList").innerHTML = pages.map(p => `<li><button type="button" data-go="${p.id}">${esc(p.dataset.title)}</button></li>`).join("");
 pages.forEach((p, i) => {
   if (i === 0) return;
   const prev = pages[i - 1], next = pages[i + 1], nav = document.createElement("div"); nav.className = "pg-nav";
   nav.innerHTML = `<button type="button" class="prev" data-go="${prev.id}">${esc(prev.dataset.title)}</button>` +
+    `<span class="pg-no">${i}<small>/${pages.length - 1}</small></span>` +
     (next ? `<button type="button" class="next" data-go="${next.id}">${esc(next.dataset.title)}</button>` : `<button type="button" class="next home" data-go="bia">Bìa thiệp</button>`);
   p.appendChild(nav);
 });
@@ -55,12 +55,68 @@ const menu = $("#menu"), menuBtn = $("#menuBtn");
 const setMenu = on => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on) };
 menuBtn.onclick = () => setMenu(!menu.classList.contains("open"));
 menu.onclick = e => { if (!e.target.closest(".menu-in")) setMenu(false) };
-document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; setMenu(false); go(b.dataset.go) });
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go) });
 
-/* Các khối trong một trang hiện lần lượt khi lướt tới */
-pages.forEach(p => { if (p.id === "bia") return; p.querySelectorAll(".rv").forEach((el, i) => el.style.setProperty("--d", (.05 + i * .13).toFixed(2) + "s")) });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .12 });
-pages.forEach(p => p.id === "bia" ? requestAnimationFrame(() => p.classList.add("in")) : io.observe(p));
+/* Các khối trong một trang hiện lần lượt khi trang được mở ra */
+pages.forEach(p => { if (p.id === "bia") return; p.querySelectorAll(".rv").forEach((el, i) => el.style.setProperty("--d", (.25 + Math.min(i, 6) * .12).toFixed(2) + "s")) });
+
+/* ===== Thiệp dạng sách: mỗi trang là một tờ giấy, lật sang trái để xem trang sau =====
+   Trang dài vẫn cuộn dọc bên trong tờ; lật bằng vuốt ngang, nút cuối trang, mục lục hoặc phím ← → */
+const book = $("#card"); book.classList.add("book"); document.documentElement.classList.add("book-mode");
+const shade = document.createElement("div"), gloss = document.createElement("div");
+shade.className = "flip-shade"; gloss.className = "flip-gloss"; shade.ariaHidden = gloss.ariaHidden = "true";
+book.append(shade, gloss);
+let cur = 0, busy = false;
+const pageIdx = id => pages.findIndex(p => p.id === id);
+function setCurrent(i) {
+  cur = i;
+  pages.forEach((p, j) => { const on = j === i; p.classList.toggle("cur", on); p.inert = !on; p.setAttribute("aria-hidden", String(!on)) });
+  $$("#menuList button").forEach(b => b.setAttribute("aria-current", String(b.dataset.go === pages[i].id)));
+}
+function flipTo(i) {
+  if (busy || i < 0 || i >= pages.length || i === cur) return;
+  const from = pages[cur], to = pages[i], fwd = i > cur;
+  to.scrollTop = 0; to.classList.add("in");
+  if (reduceMotion) { setCurrent(i); return }
+  busy = true;
+  /* Lật tới: tờ hiện tại nhấc lên rồi lật sang trái, lộ trang sau bên dưới.
+     Lật lui: tờ trước lật từ bên trái về, phủ lên trang hiện tại. */
+  const leaf = fwd ? from : to, under = fwd ? to : from, dir = fwd ? "out" : "back";
+  leaf.classList.remove("cur"); under.classList.remove("cur");
+  under.classList.add("under"); leaf.classList.add("turn-" + dir);
+  shade.className = gloss.className = ""; void shade.offsetWidth;
+  shade.className = "flip-shade " + dir; gloss.className = "flip-gloss " + dir;
+  let ended = false;
+  const done = () => { if (ended) return; ended = true;
+    leaf.classList.remove("turn-out", "turn-back"); under.classList.remove("under");
+    shade.className = "flip-shade"; gloss.className = "flip-gloss";
+    setCurrent(i); busy = false; pages[i].focus({ preventScroll: true }) };
+  leaf.addEventListener("animationend", done, { once: true });
+  setTimeout(done, 1100);
+}
+const go = id => { setMenu(false); flipTo(pageIdx(id)) };
+pages.forEach(p => p.tabIndex = -1);
+setCurrent(0); requestAnimationFrame(() => pages[0].classList.add("in"));
+
+/* Vuốt ngang để lật (bỏ qua khi đang gõ chữ trong ô nhập) */
+(() => { let x0 = null, y0 = 0;
+  book.addEventListener("touchstart", e => { if (e.touches.length > 1 || e.target.closest("input,textarea,select")) { x0 = null; return } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true });
+  book.addEventListener("touchend", e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    if (dx < 0) cur === 0 ? openCard() : flipTo(cur + 1); else flipTo(cur - 1) }, { passive: true });
+  addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input,textarea,select") || !gs.hidden || menu.classList.contains("open")) return;
+    if (e.key === "ArrowRight") cur === 0 ? openCard() : flipTo(cur + 1); else if (e.key === "ArrowLeft") flipTo(cur - 1) }); })();
+
+/* Lần đầu mở thiệp: tờ Lời mời hé góc một chút để khách biết là lật được */
+let hinted = false;
+function hintFlip() {
+  if (hinted || reduceMotion) return; hinted = true;
+  setTimeout(() => { if (busy || cur !== 1) return;
+    const p = pages[1], nx = pages[2]; nx.classList.add("under"); p.classList.add("nudge");
+    p.addEventListener("animationend", () => { p.classList.remove("nudge"); nx.classList.remove("under") }, { once: true });
+    toast("Vuốt sang trái để lật trang", 2600) }, 2600);
+}
 
 /* Cánh hoa giấy rơi nhẹ (đỏ đô + kem) */
 function petals() {
@@ -76,24 +132,22 @@ function petals() {
 let opened = false;
 function openCard() {
   /* Đã mở rồi (khách bấm "Về đầu thiệp" rồi bấm lại): chỉ chuyển sang trang Lời mời */
-  if (opened) { if (musicWanted && bgm.paused) playMusic(); go("loimoi"); return }
+  if (opened) { if (musicWanted && bgm.paused) playMusic(); flipTo(1); return }
   opened = true;
   playMusic();
   document.body.classList.remove("locked");
-  setTimeout(() => go("loimoi"), 60);
+  setTimeout(() => flipTo(1), 60);
   setTimeout(petals, reduceMotion ? 0 : 900);
+  hintFlip();
 }
 $("#openBtn").onclick = openCard;
-/* Vuốt lên (điện thoại), lăn chuột hoặc phím mũi tên xuống ở bìa cũng mở thiệp */
-(() => { let y0 = null;
-  addEventListener("touchstart", e => { if (!opened) y0 = e.touches[0].clientY }, { passive: true });
-  addEventListener("touchend", e => { if (!opened && y0 != null && y0 - e.changedTouches[0].clientY > 50) openCard(); y0 = null }, { passive: true });
-  addEventListener("wheel", e => { if (!opened && e.deltaY > 20) openCard() }, { passive: true });
-  addEventListener("keydown", e => { if (!opened && ["ArrowDown", "PageDown"].includes(e.key)) { e.preventDefault(); openCard() } }); })();
-
-/* Mục lục đánh dấu trang đang xem */
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#menuList button").forEach(b => b.setAttribute("aria-current", b.dataset.go === e.target.id)) }), { rootMargin: "-45% 0px -50% 0px" });
-pages.forEach(p => spy.observe(p));
+/* Ở bìa: vuốt lên, lăn chuột xuống hoặc phím mũi tên xuống cũng mở thiệp */
+(() => { const cv = pages[0]; let y0 = null;
+  const atEnd = () => cv.scrollTop + cv.clientHeight >= cv.scrollHeight - 4;
+  cv.addEventListener("touchstart", e => { y0 = atEnd() ? e.touches[0].clientY : null }, { passive: true });
+  cv.addEventListener("touchend", e => { if (cur === 0 && y0 != null && y0 - e.changedTouches[0].clientY > 50) openCard(); y0 = null }, { passive: true });
+  cv.addEventListener("wheel", e => { if (cur === 0 && e.deltaY > 20 && atEnd()) openCard() }, { passive: true });
+  addEventListener("keydown", e => { if (cur === 0 && ["ArrowDown", "PageDown"].includes(e.key)) { e.preventDefault(); openCard() } }); })();
 const reveal = el => setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }), 50);
 
 /* ===== Nhạc nền (chỉ phát được sau một lần chạm) ===== */
@@ -168,7 +222,7 @@ $$(".tabs button").forEach(b => b.onclick = () => { if (b.dataset.side !== SIDE)
 applySide((() => { try { return new URLSearchParams(location.search).get("nha") === "gai" ? "gai" : "trai" } catch (e) { return "trai" } })());
 
 /* ===== Sao chép + thông báo ===== */
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1900) }
+function toast(t, ms = 1900) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), ms) }
 async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Đã sao chép ♡") } catch (e) { toast("Không sao chép được — quý khách chép tay giúp nhé") } }
 const setZalo = (a, phone) => { const u = zaloUrl(phone); a.hidden = !u; if (u) a.href = u };
 
