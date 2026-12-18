@@ -39,11 +39,11 @@ window.CONFIG = {
     }
   },
 
-  brideBank: "Ngân hàng …", brideAccName: "TA THI THANH HANG", brideAccNo: "…",
-  groomBank: "Ngân hàng …", groomAccName: "PHAM XUAN VINH",   groomAccNo: "…",
+  brideBank: "VPBank", brideAccName: "TA THI THANH HANG", brideAccNo: "0915257926",
+  groomBank: "TPBank", groomAccName: "PHAM XUAN VINH",   groomAccNo: "01650977803",
   bridePhone: "…", groomPhone: "…",
 
   /* Ảnh mã QR ngân hàng: đặt file vào assets/images rồi ghi đường dẫn, ví dụ "assets/images/qr-chu-re.jpg".
      Để trống "" thì hộp mừng cưới hiện khung "Mã QR đang cập nhật". */
-  groomQR: "", brideQR: ""
+  groomQR: "oldstyle/img/qr-chu-re.png", brideQR: "oldstyle/img/qr-co-dau.png"
 };

@@ -322,3 +322,6 @@ html.is-open .card>.cover{display:none}
 /* Ô "Dự tiệc" rộng hơn để không cắt chữ */
 .two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .two select{padding-left:11px;padding-right:6px}
+
+/* Mã QR to hơn cho dễ quét */
+.qr{width:min(230px,70vw);height:min(230px,70vw);padding:6px}
