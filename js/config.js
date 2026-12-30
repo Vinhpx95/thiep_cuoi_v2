@@ -9,7 +9,7 @@ window.CONFIG = {
   weekday: "Chủ nhật", city: "Hà Nội", rsvpBy: "21.02.2027",
 
   brideFather: "Tạ Minh Tiến", brideMother: "Phí Thị Tuyến", brideAddr: "Ngọc Bài, Xã Kiều Phú, Tp. Hà Nội",
-  groomFather: "Phạm Văn Quyết", groomMother: "Đỗ Thị Châm", groomAddr: "Tân Thịnh, TT. Kép, Tp. Bắc Ninh", groomMap: "https://goo.gl/maps/1FDgqYHNHwwGNDHS8",
+  groomFather: "Phạm Văn Quyết", groomMother: "Đỗ Thị Châm", groomAddr: "Tdp Tân Thịnh (Thôn Vạc), Phường Kép, Tp. Bắc Ninh", groomMap: "https://goo.gl/maps/1FDgqYHNHwwGNDHS8",
 
   groomPlace: "Tư gia nhà trai", bridePlace: "Tư gia nhà gái",
 

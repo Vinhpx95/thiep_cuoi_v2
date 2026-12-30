@@ -84,6 +84,7 @@ img{display:block;max-width:100%;height:auto}
 .fam .eyebrow{margin-bottom:6px;padding-left:0}
 .parents{display:flex;flex-direction:column;font-size:25px;line-height:1.3;color:var(--redk)}
 .parents b{font-weight:500}
+.addr,.ev-place{text-wrap:balance}
 .addr{font-family:var(--it);font-style:italic;color:var(--mute);font-size:18px;margin-top:6px}
 #giadinh .art{margin:4px -26px 0}
 .couple{margin:26px 0 8px;width:100%;padding-top:20px;border-top:1px solid var(--line)}
